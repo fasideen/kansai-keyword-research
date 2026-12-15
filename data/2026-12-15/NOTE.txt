@@ -1,1 +1,1 @@
-Averaged from 2 pulls (morning and afternoon). 52 keywords incl. popular models, BM/中文 variants and the big used-car platforms.
+Automatic pull on GitHub (one pull, not averaged).
