@@ -10,6 +10,7 @@ header.top{background:var(--brand);color:#fff;padding:14px 16px}
 header.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 header.top b{font-size:18px}header.top select{background:#fff2;color:#fff;border-color:#fff5}
 header.top option{color:#141a22}
+header.top a.refresh{color:#fff;border:1px solid #fff7;border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14px;white-space:nowrap}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 8px;scrollbar-width:none}
 nav button{flex:none;min-height:48px;padding:0 14px;border:0;background:none;color:var(--mut);font:600 15px inherit;font-family:inherit;border-bottom:3px solid transparent;cursor:pointer}
@@ -63,7 +64,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .3s}}
 </style></head><body>
 <header class="top"><div class="in"><b>Recond demand tool · Malaysia</b>
- <label class="ctl"><span style="font-size:13px;opacity:.85">Data from</span><select id="run" aria-label="Data from"></select></label></div></header>
+ <div class="ctl"><label class="ctl"><span style="font-size:13px;opacity:.85">Data from</span><select id="run" aria-label="Data from"></select></label>
+ <a class="refresh" href="https://github.com/fasideen/kansai-keyword-research/actions/workflows/refresh.yml" target="_blank" rel="noopener" title="Opens GitHub. Tap Run workflow; new data shows here in about an hour.">↻ Update data</a></div></div></header>
 <nav><div class="in" role="tablist">
  <button role="tab" data-t="bring">What to bring in</button><button role="tab" data-t="overview">Keywords</button><button role="tab" data-t="states">By state</button>
  <button role="tab" data-t="list">Keyword list</button><button role="tab" data-t="compare">Compare runs</button>
