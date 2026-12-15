@@ -32,6 +32,7 @@ p{margin:0}.mut{color:var(--mut);font-size:13px}
 select,input,button.b{font:16px inherit;font-family:inherit;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 input[type=search]{flex:1 1 200px}
 button.b{cursor:pointer;font-weight:600}button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+select,input,textarea,button.b{font-size:16px!important;font-family:inherit}
 :focus-visible{outline:3px solid var(--c0);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
 .scroll{overflow-x:auto}
@@ -53,6 +54,11 @@ ol.short{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14px}ol.sho
 .chip.yr{border:2px solid var(--acc);background:none;font-weight:700}.chip.nw{background:none;border:1px dashed var(--mut);color:var(--mut)}.chip.old{opacity:.6}
 .chip small{color:var(--mut);font-weight:400}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.spark{width:100%;height:44px;display:block}.spark polyline{fill:none;stroke:var(--c0);stroke-width:2;vector-effect:non-scaling-stroke}
+.sup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sup a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.sup input{width:7.5em}.mc p,ol.short li,.note{overflow-wrap:anywhere}
+.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:110px}.mbars div{background:var(--c0);border-radius:3px 3px 0 0;min-height:2px}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mut);text-align:center}
 label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}label.chk input{width:20px;height:20px;min-height:0}
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .3s}}
 </style></head><body>
@@ -70,13 +76,26 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px
   <label class="chk"><input type="checkbox" id="incNew">Include models also sold new in Malaysia</label>
   <ol class="short" id="short"></ol>
   <p class="mut">Ranked by how much the model is searched and how fast that is growing. Models also sold new here (Civic, Mazda 3, CX-5, Camry and others) are left out by default, because most of their searches come from new-car buyers. Years shown are the recond-age years people type (up to 5 years old); check each against current AP import rules.</p></div>
+ <div class="grid">
+  <div class="card"><h2>Best months to have stock ready</h2>
+   <p class="mut">How searches for imported models rise and fall through the year (5 years of data, 100 = an average month). Order units so they land before the high months.</p>
+   <div class="mbars" id="season" role="img" aria-label="Search level by month"></div><div class="mlab" id="seasonLab"></div>
+   <p class="note" id="seasonNote"></p></div>
+  <div class="card"><h2>Best models for a state</h2>
+   <div class="ctl"><label class="mut" for="bst">State</label><select id="bst"></select></div>
+   <div id="bstList" style="display:grid;gap:4px"></div>
+   <p class="mut">Model demand × how strongly this state searches it. Use it to pick what to advertise in each state.</p></div>
+ </div>
+ <div class="card"><h2>New names showing up next to these models</h2>
+  <p class="mut">Cars that people now search alongside the models above. Most are new cars that compete for the same buyers.</p>
+  <div id="newn" style="display:grid;gap:8px"></div></div>
  <div class="card"><h2>Every model tracked</h2>
   <div class="ctl"><label class="mut" for="seg">Type</label><select id="seg"><option value="">All</option></select>
-   <label class="mut" for="msort">Sort</label><select id="msort"><option value="bet">Best bet (size × growth)</option><option value="v">Most searched</option><option value="c">Growing fastest</option></select>
+   <label class="mut" for="msort">Sort</label><select id="msort"><option value="bet">Best bet (size × growth)</option><option value="v">Most searched</option><option value="c">Growing fastest</option><option value="sup">Least supply per demand</option></select>
    <label class="chk"><input type="checkbox" id="small">Show small models</label></div>
   <div class="chips" style="font-size:13px"><span class="chip yr">2023</span> recond age <span class="chip nw">2026</span> new model news <span class="chip old">2012</span> older, local used market</div>
   <div class="mgrid" id="mcards"></div>
-  <p class="mut">Demand: 100 = searches for "used car" in Malaysia over 12 months. Years and versions come from what people type with the model name (top related searches); the number is how often, relative to the model's most common related search.</p></div>
+  <p class="mut">Supply: tap Carlist or Mudah to see recond listings for a model, then type the count you see. It stays saved on this phone or computer only. Demand: 100 = searches for "used car" in Malaysia over 12 months. Years and versions come from what people type with the model name (top related searches); the number is how often, relative to the model's most common related search.</p></div>
 </section>
 <section id="tab-overview" hidden>
  <h1 id="headline">Malaysians search car names and prices, rarely the word "recond"</h1>
@@ -238,17 +257,21 @@ const yClass = y => +y >= YR ? 'nw' : +y >= YR - 5 ? 'yr' : 'old';
 const recYears = r => r.y.filter(([y]) => yClass(y) === 'yr').sort((a, b) => b[1] - a[1]).map(x => x[0]);
 const chg = c => c == null ? 'too few searches for a 30-day figure' : (c >= 0 ? '+' : '') + c + '% in the last 30 days';
 if (MR) opt($('seg'), ['', ...new Set(MR.rows.map(r => r.s))].map(v => [v, v || 'All']));
-function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; return; }
-  $('bsrc').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${MR.date}. ${MR.rows.length} models, whether or not anyone stocks them.`;
+function bringShort(){ if (!MR) return;
   const big = MR.rows.filter(r => r.v >= 5 && ($('incNew').checked || !r.n));
   $('short').replaceChildren(...[...big].sort((a, b) => bet(b) - bet(a)).slice(0, 8).map(r => { const li = el('li');
     const yrs = recYears(r).slice(0, 3), ver = r.ver.slice(0, 2).map(x => x[0]);
-    li.append(el('b', '', r.k), el('span', '', ` · ${r.s} · demand ${fmt(r.v)}, ${r.c == null ? 'no 30-day figure' : (r.c >= 0 ? '+' : '') + r.c + '% in 30 days'}`), el('br'),
+    const n = supOf(r.k);
+    li.append(el('b', '', r.k), el('span', '', ` · ${r.s} · demand ${fmt(r.v)}, ${r.c == null ? 'no 30-day figure' : (r.c >= 0 ? '+' : '') + r.c + '% in 30 days'}${n != null ? ' · ' + n + ' listings counted' : ''}`), el('br'),
       el('span', 'mut', (yrs.length ? 'Years: ' + yrs.join(', ') : 'No year searched in recond age') + (ver.length ? ' · Versions: ' + ver.join(', ') : '') + ' · Most searched in ' + r.g.slice(0, 2).map(g => g[0]).join(', ')));
     return li; }));
+}
+function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; return; }
+  $('bsrc').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${MR.date}. ${MR.rows.length} models, whether or not anyone stocks them.`;
+  bringShort();
   const S = $('seg').value, small = $('small').checked, o = $('msort').value;
   const rows = MR.rows.filter(r => (!S || r.s === S) && (small || r.v >= 5))
-    .sort((a, b) => o === 'v' ? b.v - a.v : o === 'c' ? (b.c ?? -1e9) - (a.c ?? -1e9) : bet(b) - bet(a));
+    .sort((a, b) => o === 'v' ? b.v - a.v : o === 'c' ? (b.c ?? -1e9) - (a.c ?? -1e9) : o === 'sup' ? (perL(b) ?? -1) - (perL(a) ?? -1) : bet(b) - bet(a));
   const max = Math.max(...MR.rows.map(r => r.v), 1);
   $('mcards').replaceChildren(...rows.map(r => { const d = el('div', 'mc'); const h = el('h3'); const tg = el('span', 'chips'); tg.append(el('span', 'chip', r.s)); if (r.n) tg.append(el('span', 'chip nw', 'also sold new')); h.append(el('span', '', r.k), tg); d.append(h);
     d.append(row('Demand', r.v, max, 'var(--acc)'));
@@ -256,12 +279,59 @@ function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; retur
     const chips = (lbl, xs, cls) => { const w = el('div'); w.append(el('div', 'lbl', lbl)); const c = el('div', 'chips');
       c.append(...(xs.length ? xs.map(([t, n]) => { const s = el('span', 'chip ' + (cls ? cls(t) : ''), t); if (n) { s.append(' ', el('small', '', String(n))); } return s; }) : [el('span', 'mut', 'None in the top searches')])); w.append(c); return w; };
     d.append(chips('Years searched', [...r.y].sort((a, b) => b[0] - a[0]), yClass), chips('Versions searched', r.ver));
+    const sp = spark(r.k); if (sp) { const w = el('div'); const yy = yoy(r.k), pk = peak(r.k);
+      w.append(el('div', 'lbl', '5 years of searches' + (yy == null ? '' : ` · last 12 months ${yy >= 0 ? '+' : ''}${yy}% vs the 12 before`) + (pk ? ` · peaks in ${pk}` : '')), sp); d.append(w); }
+    const yr = MR.monthly?.years?.[r.k]; if (yr) { const w = el('div'); w.append(el('div', 'lbl', 'Model years compared directly (higher = searched more)')); const mx = Math.max(...yr.map(x => x[1]), 1);
+      w.append(...yr.map(([y, v]) => row(y, v, mx, yClass(y) === 'yr' ? 'var(--acc)' : 'var(--mut)', v < 1 ? '<1' : String(Math.round(v))))); d.append(w); }
+    const gn = MR.monthly?.gens?.[r.k]; if (gn) { const tot = gn.reduce((a, x) => a + x[1], 0) || 1; d.append(chips('Generations compared directly (share of searches)', gn.map(([t, v]) => [t, Math.round(v / tot * 100) + '%']))); }
     d.append(el('p', 'mut', 'Most searched in ' + (r.g.slice(0, 3).map(g => g[0]).join(', ') || '—')));
+    const sup = el('div', 'sup'); const q = encodeURIComponent(r.k);
+    const a1 = el('a', '', 'Carlist'); a1.href = 'https://www.carlist.my/recon-cars-for-sale/malaysia?keyword=' + q; a1.target = '_blank'; a1.rel = 'noopener';
+    const a2 = el('a', '', 'Mudah'); a2.href = 'https://www.mudah.my/malaysia/cars-for-sale?q=' + q; a2.target = '_blank'; a2.rel = 'noopener';
+    const inp = el('input'); inp.type = 'number'; inp.min = '0'; inp.inputMode = 'numeric'; inp.placeholder = 'Listings'; inp.setAttribute('aria-label', 'Recond listings you counted for ' + r.k); inp.value = supOf(r.k) ?? '';
+    const out = el('span', 'mut'); const upd = () => { const p = perL(r); out.textContent = p == null ? '' : `${fmt(p)} demand per 100 listings`; };
+    inp.onchange = () => { supSet(r.k, inp.value.trim()); upd(); bringShort(); }; upd();
+    sup.append(a1, a2, inp, out); d.append(sup);
     if (r.r.length) d.append(el('p', 'mut', 'Rising: ' + r.r.slice(0, 3).join('; ')));
     return d; }));
   if (!rows.length) $('mcards').replaceChildren(el('p', 'mut', 'No models match.')); }
 ['seg', 'msort', 'small', 'incNew'].forEach(i => $(i).onchange = bring);
-function all(){ bring(); overview(); states(); list(); compare(); posts(); brand(); }
+// supply counts typed by the user (kept in this browser only)
+const supKey = k => 'sup:' + k;
+const supOf = k => { try { const v = localStorage.getItem(supKey(k)); return v === null || v === '' ? null : +v; } catch { return null; } };
+const supSet = (k, v) => { try { v === '' ? localStorage.removeItem(supKey(k)) : localStorage.setItem(supKey(k), v); } catch {} };
+const perL = r => { const n = supOf(r.k); return n ? r.v / n * 100 : null; };
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const ser = k => MR?.monthly?.series?.[k];
+const mStart = () => { const [y, m] = (MR?.monthly?.start || '2021-12').split('-').map(Number); return [y, m]; };
+function seasonOf(keys){ const [y0, m0] = mStart(); const acc = Array(12).fill(0), cnt = Array(12).fill(0);
+  keys.forEach(k => { const s = ser(k); if (!s) return; const full = s.slice(0, -1); const mean = full.reduce((a, b) => a + b, 0) / full.length || 1;
+    full.forEach((v, i) => { const mo = (m0 - 1 + i) % 12; acc[mo] += v / mean * 100; cnt[mo]++; }); });
+  return acc.map((a, i) => cnt[i] ? a / cnt[i] : 0); }
+function spark(k){ const s = ser(k); if (!s) return null; const d = s.slice(0, -1), mx = Math.max(...d, 1), w = d.length - 1;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', `0 0 ${w} 40`); svg.setAttribute('preserveAspectRatio', 'none'); svg.classList.add('spark');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Searches per month, last 5 years');
+  const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); pl.setAttribute('points', d.map((v, i) => `${i},${(40 - v / mx * 36 - 2).toFixed(1)}`).join(' ')); svg.append(pl); return svg; }
+function yoy(k){ const s = ser(k); if (!s) return null; const d = s.slice(0, -1); const a = d.slice(-12).reduce((x, y) => x + y, 0), b = d.slice(-24, -12).reduce((x, y) => x + y, 0); return b ? Math.round((a - b) / b * 100) : null; }
+function peak(k){ const p = seasonOf([k]); const i = p.indexOf(Math.max(...p)); return p[i] >= 108 ? MON[i] : null; }
+function extras(){ if (!MR) return;
+  const recond = MR.rows.filter(r => !r.n && r.v >= 10).map(r => r.k);
+  const p = seasonOf(recond), mx = Math.max(...p, 1);
+  $('season').replaceChildren(...p.map((v, i) => { const b = el('div'); b.style.height = (v / mx * 100) + '%'; b.title = MON[i] + ': ' + Math.round(v); return b; }));
+  $('seasonLab').replaceChildren(...MON.map(m => el('span', '', m[0])));
+  const order = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  const spread = order[0][0] - order.at(-1)[0];
+  $('seasonNote').textContent = (spread < 15 ? 'Demand is fairly steady through the year, with a small lift in the high months. ' : '') + `Highest: ${order.slice(0, 3).map(([v, i]) => MON[i] + ' (' + Math.round(v) + ')').join(', ')}. Lowest: ${order.slice(-2).map(([v, i]) => MON[i] + ' (' + Math.round(v) + ')').join(', ')}. Based on ${recond.length} imported models.`;
+  const G = MR.geo || {}; const states = [...new Set(Object.values(G).flatMap(o => Object.keys(o)))].sort();
+  opt($('bst'), states, true); if (!$('bst').value) $('bst').value = 'Johor';
+  const st = $('bst').value;
+  const rows = MR.rows.filter(r => r.v >= 5 && ($('incNew').checked || !r.n) && G[r.k]?.[st] != null).map(r => ({ k: r.k, x: r.v * G[r.k][st] / 100 })).sort((a, b) => b.x - a.x).slice(0, 10);
+  const m = Math.max(...rows.map(r => r.x), 1);
+  $('bstList').replaceChildren(...rows.map(r => row(r.k, r.x, m, 'var(--c0)', fmt(r.x))));
+  $('newn').replaceChildren(...(MR.monthly?.newnames || []).map(n => { const d = el('div'); d.append(el('b', '', n.k), el('span', '', ` · ${fmt(n.v)}${n.c == null ? '' : ', ' + (n.c >= 0 ? '+' : '') + n.c + '% in 30 days'}`), el('br'), el('span', 'mut', `Searched next to ${n.near}. ${n.note}.`)); return d; }));
+}
+$('bst').onchange = extras; $('incNew').addEventListener('change', extras);
+function all(){ bring(); extras(); overview(); states(); list(); compare(); posts(); brand(); }
 $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);

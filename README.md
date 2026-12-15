@@ -2,7 +2,7 @@
 
 A standalone tool, separate from any website: it shows which car models and years Malaysians search for, so the data can guide which units to bring in and what to post. Open `index.html` (live on GitHub Pages).
 
-Tabs: **What to bring in** (models, years, versions, states, growth, shortlist), Keywords, By state, Keyword list, Compare runs, Post keywords, Market players.
+Tabs: **What to bring in** (shortlist, best months, best models per state, new names, and per model: years, generations, 5-year trend, supply check), Keywords, By state, Keyword list, Compare runs, Post keywords, Market players.
 
 
 Internal tool for Kansai Group: finds which Google searches Malaysians use for recond and used cars, in English, Bahasa Melayu and 中文, and which states search each one most. Kept separate from the public website (kansaigroupweb).
@@ -45,3 +45,10 @@ Ask Claude in the Kansai project: "refresh the keywords and compare with last mo
 5. Run `python3 scripts/make_dashboard.py` to rebuild `dashboard/index.html`, then commit the new folder.
 
 Google limits requests: if a batch returns 429, wait a minute and rerun only that batch.
+
+## Model data files (data/models)
+
+- `DATE.raw.json`: per model demand, 30-day change, top states, years/versions from related searches (collector `MODELS`).
+- `DATE.monthly.json`: 5-year monthly series (`today 5-y`, used car = 100), direct generation and year comparisons, new names found in rising searches.
+- `DATE.geo.json`: full state scores per model.
+- Supply (listing counts) is never collected automatically: Mudah and Carlist forbid automated collection in their terms. The tool links to their search pages and the user types the count, saved only in their browser.
