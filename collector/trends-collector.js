@@ -55,14 +55,28 @@ globalThis.SEEDS = [
   ['harga kereta', 'beli kereta', 'jual kereta', 'kereta terpakai'],
   ['alphard', 'vellfire', 'harrier', 'vezel'],
   ['gr yaris', 'civic type r', 'prius', 'nissan serena'],
-  // models in stock (Dec 2026), their BM/中文 forms, brand and competitors
+  // popular models, their BM/中文 forms, and the big platforms
   ['land cruiser', 'lexus rx', 'lexus lm', 'toyota crown'],
   ['supra', 'defender', 'g63', 'porsche 911'],
   ['harga alphard', 'harga vellfire', 'alphard recond', 'vellfire recond'],
   ['land cruiser 250', 'harga land cruiser', 'gr yaris malaysia', 'alphard 40'],
   ['埃尔法', '威尔法', '雷克萨斯', '丰田'],
-  ['kansai group', 'recond malaysia', 'kereta recond jepun', 'auction sheet'],
+  ['recond malaysia', 'kereta recond jepun', 'auction sheet', 'land rover defender'],
   ['carsome', 'mytukar', 'carro', 'carlist used car'],
 ];
 // Accuracy: Google returns the same numbers for repeat requests within a few hours.
 // Pull once in the morning and once in the afternoon (or on two days) and average them.
+
+// Model demand pull ("What to bring in" tab): 56 models people may want imported, stocked or not.
+// For each model: 12-month interest (used car = 100), 30-day change from a 3-month pull,
+// top states, and the years / versions found in its top related searches.
+// Save the result as data/models/YYYY-MM-DD.raw.json and add new models to data/model_meta.csv.
+globalThis.MODELS = [
+ ['alphard','vellfire','harrier','prius'], ['toyota voxy','toyota noah','toyota estima','toyota sienta'],
+ ['toyota c-hr','toyota rav4','corolla cross','toyota camry'], ['land cruiser','gr yaris','toyota 86','toyota crown'],
+ ['honda vezel','honda odyssey','honda stepwgn','honda freed'], ['civic type r','honda civic','nissan serena','nissan elgrand'],
+ ['nissan x-trail','nissan note','subaru wrx','subaru levorg'], ['subaru forester','subaru xv','mazda cx-5','mazda 3'],
+ ['lexus nx','lexus rx','lexus es','lexus ux'], ['mercedes c200','mercedes e300','mercedes glc','mercedes a200'],
+ ['bmw x5','bmw 330e','bmw 530e','mini cooper'], ['porsche macan','porsche cayenne','porsche 911','range rover'],
+ ['suzuki jimny','suzuki swift','land rover defender','toyota supra'], ['lexus lm','mercedes g63','audi a4','volvo xc60'],
+];

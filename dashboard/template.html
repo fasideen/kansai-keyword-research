@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Kansai keyword tool</title>
+<title>Recond demand tool</title>
 <style>
 :root{--bg:#f4f6f8;--ink:#141a22;--mut:#5b6675;--card:#fff;--line:#e1e6eb;--track:#edf0f3;--brand:#0d2340;--acc:#d71920;--c0:#2a6fdb;--c1:#d7263d;--c2:#e09a0b;--c3:#7a5cc9;--up:#1a7f37;--down:#c62828}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1318;--ink:#e8ecf1;--mut:#9aa5b3;--card:#181e26;--line:#2a323d;--track:#232a33;--brand:#1c3a63;--up:#4cc36b;--down:#ff6b6b}}
@@ -46,16 +46,39 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
 @media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.8em}
  table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
  table.stack td{border:0;padding:2px 0 2px 8.5em;position:relative;text-align:left}table.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mut)}}
+ol.short{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14px}ol.short b{font-size:15px}
+.mc{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;align-content:start}
+.mc h3{margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between}
+.mc .lbl{font-size:12px;color:var(--mut);margin-bottom:2px}
+.chip.yr{border:2px solid var(--acc);background:none;font-weight:700}.chip.nw{background:none;border:1px dashed var(--mut);color:var(--mut)}.chip.old{opacity:.6}
+.chip small{color:var(--mut);font-weight:400}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}label.chk input{width:20px;height:20px;min-height:0}
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .3s}}
 </style></head><body>
-<header class="top"><div class="in"><b>Kansai keyword tool</b>
+<header class="top"><div class="in"><b>Recond demand tool · Malaysia</b>
  <label class="ctl"><span style="font-size:13px;opacity:.85">Data from</span><select id="run" aria-label="Data from"></select></label></div></header>
 <nav><div class="in" role="tablist">
- <button role="tab" data-t="overview">Overview</button><button role="tab" data-t="states">By state</button>
+ <button role="tab" data-t="bring">What to bring in</button><button role="tab" data-t="overview">Keywords</button><button role="tab" data-t="states">By state</button>
  <button role="tab" data-t="list">Keyword list</button><button role="tab" data-t="compare">Compare runs</button>
- <button role="tab" data-t="posts">Post keywords</button><button role="tab" data-t="brand">Brand vs others</button></div></nav>
+ <button role="tab" data-t="posts">Post keywords</button><button role="tab" data-t="brand">Market players</button></div></nav>
 <main>
-<section id="tab-overview">
+<section id="tab-bring">
+ <h1>Which models and years Malaysians want</h1>
+ <p class="mut" id="bsrc"></p>
+ <div class="card"><h2>Shortlist: units to bring in first</h2>
+  <label class="chk"><input type="checkbox" id="incNew">Include models also sold new in Malaysia</label>
+  <ol class="short" id="short"></ol>
+  <p class="mut">Ranked by how much the model is searched and how fast that is growing. Models also sold new here (Civic, Mazda 3, CX-5, Camry and others) are left out by default, because most of their searches come from new-car buyers. Years shown are the recond-age years people type (up to 5 years old); check each against current AP import rules.</p></div>
+ <div class="card"><h2>Every model tracked</h2>
+  <div class="ctl"><label class="mut" for="seg">Type</label><select id="seg"><option value="">All</option></select>
+   <label class="mut" for="msort">Sort</label><select id="msort"><option value="bet">Best bet (size × growth)</option><option value="v">Most searched</option><option value="c">Growing fastest</option></select>
+   <label class="chk"><input type="checkbox" id="small">Show small models</label></div>
+  <div class="chips" style="font-size:13px"><span class="chip yr">2023</span> recond age <span class="chip nw">2026</span> new model news <span class="chip old">2012</span> older, local used market</div>
+  <div class="mgrid" id="mcards"></div>
+  <p class="mut">Demand: 100 = searches for "used car" in Malaysia over 12 months. Years and versions come from what people type with the model name (top related searches); the number is how often, relative to the model's most common related search.</p></div>
+</section>
+<section id="tab-overview" hidden>
  <h1 id="headline">Malaysians search car names and prices, rarely the word "recond"</h1>
  <p class="mut" id="src"></p>
  <div class="kpis" id="kpis"></div>
@@ -101,8 +124,8 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
   <div class="ctl"><button class="b p" id="copyTags">Copy hashtags</button><span class="mut" id="copied" aria-live="polite"></span></div></div>
 </section>
 <section id="tab-brand" hidden>
- <div class="card"><h2>Kansai Group against the big used-car platforms</h2>
-  <p class="mut">Interest on the same scale as everything else (100 = "used car"). Brand searches are the clearest sign the brand is growing; check this every month.</p>
+ <div class="card"><h2>The big used-car platforms</h2>
+  <p class="mut">How much Malaysians search each platform, on the same scale as everything else (100 = "used car"). A platform rising fast means buyers are shopping there now.</p>
   <div id="brandBars" style="display:grid;gap:4px"></div>
   <p class="note" id="brandNote"></p></div>
 </section>
@@ -126,7 +149,7 @@ const opt = (sel, vals, keep) => { const cur = sel.value; sel.replaceChildren(..
 
 // tabs
 const tabs = [...document.querySelectorAll('nav button')];
-function show(t){ if (!tabs.some(b => b.dataset.t === t)) t = 'overview';
+function show(t){ if (!tabs.some(b => b.dataset.t === t)) t = 'bring';
   tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'tab-' + t);
   if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t); }
@@ -200,15 +223,45 @@ function posts(){ const models = K.filter(r => r.intent.startsWith('Model')).sor
   $('where').textContent = top.length ? top.join(', ') + '. Use a location tag or mention delivery to these states.' : 'Not enough data by state.';
   const slug = k.replace(/[^\p{L}\p{N}]+/gu, '');
   const own = r.intent.startsWith('Model') ? ['#' + slug, '#' + slug + 'malaysia', '#' + slug + 'recond'] : ['#' + slug];
-  $('tags').value = [...own, ...BASE.EN, ...BASE.BM, ...BASE['中文'], '#kansaigroup'].join(' '); }
+  $('tags').value = [...own, ...BASE.EN, ...BASE.BM, ...BASE['中文']].join(' '); }
 $('copyTags').onclick = async () => { try { await navigator.clipboard.writeText($('tags').value); $('copied').textContent = 'Copied'; } catch { $('tags').select(); $('copied').textContent = 'Select and copy'; } setTimeout(() => $('copied').textContent = '', 1500); };
 
-function brand(){ const ks = K.filter(r => /Your brand|Competitor/.test(r.intent) || r.keyword === 'carlist' || r.keyword === 'mudah my').sort((a, b) => b.v - a.v);
+function brand(){ const ks = K.filter(r => /Competitor/.test(r.intent) || r.keyword === 'carlist' || r.keyword === 'mudah my').sort((a, b) => b.v - a.v);
   const max = Math.max(...ks.map(r => r.v), 1);
-  $('brandBars').replaceChildren(...(ks.length ? ks.map(r => row(r.keyword, r.v, max, r.intent === 'Your brand' ? 'var(--acc)' : 'var(--c0)')) : [el('p', 'mut', 'This run did not track brand searches.')]));
-  const kg = get('kansai group');
-  $('brandNote').textContent = kg ? `"kansai group" is ${kg.v < 1 ? 'under 1' : fmt(kg.v)} on this scale, so too small for Google Trends to chart yet. Growing it is the goal: every post, page and review that says "Kansai Group" adds to it.` : 'Add "kansai group" to the next refresh to track the brand.'; }
-function all(){ overview(); states(); list(); compare(); posts(); brand(); }
+  $('brandBars').replaceChildren(...(ks.length ? ks.map(r => row(r.keyword, r.v, max, 'var(--c0)', fmt(r.v) )) : [el('p', 'mut', 'This run did not track the platforms.')]));
+  const g = ks.filter(r => pct(r.change_30d) != null).map(r => `${r.keyword} ${r.change_30d}`);
+  $('brandNote').textContent = g.length ? 'Last 30 days: ' + g.join(', ') + '.' : 'No 30-day figures for the platforms in this run.'; }
+// what to bring in
+const MR = DATA.models.at(-1), YR = MR ? +MR.date.slice(0, 4) : 0;
+const bet = r => r.v * (1 + Math.max(-50, Math.min(300, r.c ?? 0)) / 100);
+const yClass = y => +y >= YR ? 'nw' : +y >= YR - 5 ? 'yr' : 'old';
+const recYears = r => r.y.filter(([y]) => yClass(y) === 'yr').sort((a, b) => b[1] - a[1]).map(x => x[0]);
+const chg = c => c == null ? 'too few searches for a 30-day figure' : (c >= 0 ? '+' : '') + c + '% in the last 30 days';
+if (MR) opt($('seg'), ['', ...new Set(MR.rows.map(r => r.s))].map(v => [v, v || 'All']));
+function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; return; }
+  $('bsrc').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${MR.date}. ${MR.rows.length} models, whether or not anyone stocks them.`;
+  const big = MR.rows.filter(r => r.v >= 5 && ($('incNew').checked || !r.n));
+  $('short').replaceChildren(...[...big].sort((a, b) => bet(b) - bet(a)).slice(0, 8).map(r => { const li = el('li');
+    const yrs = recYears(r).slice(0, 3), ver = r.ver.slice(0, 2).map(x => x[0]);
+    li.append(el('b', '', r.k), el('span', '', ` · ${r.s} · demand ${fmt(r.v)}, ${r.c == null ? 'no 30-day figure' : (r.c >= 0 ? '+' : '') + r.c + '% in 30 days'}`), el('br'),
+      el('span', 'mut', (yrs.length ? 'Years: ' + yrs.join(', ') : 'No year searched in recond age') + (ver.length ? ' · Versions: ' + ver.join(', ') : '') + ' · Most searched in ' + r.g.slice(0, 2).map(g => g[0]).join(', ')));
+    return li; }));
+  const S = $('seg').value, small = $('small').checked, o = $('msort').value;
+  const rows = MR.rows.filter(r => (!S || r.s === S) && (small || r.v >= 5))
+    .sort((a, b) => o === 'v' ? b.v - a.v : o === 'c' ? (b.c ?? -1e9) - (a.c ?? -1e9) : bet(b) - bet(a));
+  const max = Math.max(...MR.rows.map(r => r.v), 1);
+  $('mcards').replaceChildren(...rows.map(r => { const d = el('div', 'mc'); const h = el('h3'); const tg = el('span', 'chips'); tg.append(el('span', 'chip', r.s)); if (r.n) tg.append(el('span', 'chip nw', 'also sold new')); h.append(el('span', '', r.k), tg); d.append(h);
+    d.append(row('Demand', r.v, max, 'var(--acc)'));
+    d.append(el('p', r.c == null ? 'mut' : r.c >= 0 ? 'up' : 'down', chg(r.c)));
+    const chips = (lbl, xs, cls) => { const w = el('div'); w.append(el('div', 'lbl', lbl)); const c = el('div', 'chips');
+      c.append(...(xs.length ? xs.map(([t, n]) => { const s = el('span', 'chip ' + (cls ? cls(t) : ''), t); if (n) { s.append(' ', el('small', '', String(n))); } return s; }) : [el('span', 'mut', 'None in the top searches')])); w.append(c); return w; };
+    d.append(chips('Years searched', [...r.y].sort((a, b) => b[0] - a[0]), yClass), chips('Versions searched', r.ver));
+    d.append(el('p', 'mut', 'Most searched in ' + (r.g.slice(0, 3).map(g => g[0]).join(', ') || '—')));
+    if (r.r.length) d.append(el('p', 'mut', 'Rising: ' + r.r.slice(0, 3).join('; ')));
+    return d; }));
+  if (!rows.length) $('mcards').replaceChildren(el('p', 'mut', 'No models match.')); }
+['seg', 'msort', 'small', 'incNew'].forEach(i => $(i).onchange = bring);
+function all(){ bring(); overview(); states(); list(); compare(); posts(); brand(); }
 $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);

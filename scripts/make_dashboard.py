@@ -16,8 +16,16 @@ for d in sorted(p for p in pathlib.Path('data').iterdir() if p.is_dir() and re.f
         r.setdefault('change_30d', ''); r['language'] = r.get('language') or m.get('language', ''); r['intent'] = r.get('intent') or m.get('intent', '')
     note = (d / 'NOTE.txt').read_text(encoding='utf-8').strip() if (d / 'NOTE.txt').exists() else ''
     runs.append({'date': d.name, 'keywords': kws, 'states': rd('keyword_states.csv'), 'note': note})
+# model demand runs (data/models/YYYY-MM-DD.raw.json from the collector's model pull)
+mm = {r['keyword']: r for r in csv.DictReader(open('data/model_meta.csv', encoding='utf-8'))}
+models = []
+for f in sorted(pathlib.Path('data/models').glob('*.raw.json')):
+    rows = json.load(open(f, encoding='utf-8'))
+    for r in rows:
+        r['s'] = mm.get(r['k'], {}).get('segment', 'Other'); r['n'] = mm.get(r['k'], {}).get('sold_new_locally') == 'yes'
+    models.append({'date': f.name[:10], 'rows': rows})
 tpl = open('dashboard/template.html', encoding='utf-8').read()
-js = json.dumps({'runs': runs}, ensure_ascii=False).replace('</', '<\\/')
+js = json.dumps({'runs': runs, 'models': models}, ensure_ascii=False).replace('</', '<\\/')
 html = tpl.replace('/*DATA*/null', js)
 for out in ('index.html', 'dashboard/index.html'):  # root index.html = the tool itself (GitHub Pages link)
     open(out, 'w', encoding='utf-8').write(html)

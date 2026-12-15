@@ -1,4 +1,9 @@
-# Kansai keyword research
+# Recond demand tool (Malaysia)
+
+A standalone tool, separate from any website: it shows which car models and years Malaysians search for, so the data can guide which units to bring in and what to post. Open `index.html` (live on GitHub Pages).
+
+Tabs: **What to bring in** (models, years, versions, states, growth, shortlist), Keywords, By state, Keyword list, Compare runs, Post keywords, Market players.
+
 
 Internal tool for Kansai Group: finds which Google searches Malaysians use for recond and used cars, in English, Bahasa Melayu and 中文, and which states search each one most. Kept separate from the public website (kansaigroupweb).
 
@@ -27,7 +32,7 @@ Internal tool for Kansai Group: finds which Google searches Malaysians use for r
 - Average at least 2 pulls taken hours apart (Google caches repeat requests, so two pulls minutes apart are identical). Note it in `data/<date>/NOTE.txt`.
 - Trust the 12-month ranking and the top 3 states of big keywords. Treat 30-day change as a direction. Ignore state ranks of keywords under 10.
 - Some words mean other things too ("defender", "supra", "carro"): track the full name next time ("land rover defender", "toyota supra").
-- Update `SEEDS` with the models in stock each month.
+- Keep the tool independent of any one dealer: track what the market wants (`MODELS`), not what is in stock.
 
 ## Refreshing (monthly)
 
