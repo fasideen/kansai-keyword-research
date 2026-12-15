@@ -129,7 +129,7 @@ function show(t){ if (!tabs.some(b => b.dataset.t === t)) t = 'overview';
   tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== t);
   if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t); }
-tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+tabs.forEach(b => b.addEventListener('click', () => { show(b.dataset.t); scrollTo(0, 0); }));
 addEventListener('hashchange', () => show(location.hash.slice(1)));
 
 // run selector
@@ -218,6 +218,6 @@ $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);
 $('q').oninput = list; ['ra', 'rb'].forEach(i => $(i).onchange = compare); $('model').onchange = posts;
-all(); show(location.hash.slice(1));
+all(); show(location.hash.slice(1)); scrollTo(0, 0);
 }
 </script></body></html>
