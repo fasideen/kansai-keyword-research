@@ -54,6 +54,8 @@ ol.short{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14px}ol.sho
 .chip.yr{border:2px solid var(--acc);background:none;font-weight:700}.chip.nw{background:none;border:1px dashed var(--mut);color:var(--mut)}.chip.old{opacity:.6}
 .chip small{color:var(--mut);font-weight:400}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+input[type=file]{max-width:100%}
+.pm{margin:2px 0 0;font-weight:600;font-size:14px}
 .spark{width:100%;height:44px;display:block}.spark polyline{fill:none;stroke:var(--c0);stroke-width:2;vector-effect:non-scaling-stroke}
 .sup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sup a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
 .sup input{width:7.5em}.mc p,ol.short li,.note{overflow-wrap:anywhere}
@@ -72,6 +74,12 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px
 <section id="tab-bring">
  <h1>Which models and years Malaysians want</h1>
  <p class="mut" id="bsrc"></p>
+ <div class="card"><h2>Turn scores into searches per month</h2>
+  <p class="mut">Google Trends only gives scores, not head counts. Google's free Keyword Planner gives real monthly search numbers. Get the number for one model and the tool scales every other model from it.</p>
+  <ol class="mut" style="padding-left:20px;margin:6px 0"><li>Open <a href="https://ads.google.com/aw/keywordplanner/home" target="_blank" rel="noopener">Google Keyword Planner</a> (free Google Ads account, no ad spend needed).</li><li>Choose "Get search volume and forecasts", type <b>alphard</b>, set location to Malaysia.</li><li>Type its "Avg. monthly searches" below. Without running ads Google shows a range such as 10K–100K: type the middle (about 30000) for a rough idea.</li></ol>
+  <div class="ctl"><label class="mut" for="calA">Monthly searches for alphard</label><input id="calA" type="number" min="0" inputmode="numeric" placeholder="e.g. 30000" style="max-width:160px"></div>
+  <div class="ctl"><label class="mut" for="kpFile">Or upload a Keyword Planner download (CSV) for exact numbers per keyword</label><input id="kpFile" type="file" accept=".csv,.tsv,text/csv"></div>
+  <p class="note" id="calNote"></p></div>
  <div class="card"><h2>Shortlist: units to bring in first</h2>
   <label class="chk"><input type="checkbox" id="incNew">Include models also sold new in Malaysia</label>
   <ol class="short" id="short"></ol>
@@ -271,7 +279,7 @@ function bringShort(){ if (!MR) return;
   $('short').replaceChildren(...[...big].sort((a, b) => bet(b) - bet(a)).slice(0, 8).map(r => { const li = el('li');
     const yrs = recYears(r).slice(0, 3), ver = r.ver.slice(0, 2).map(x => x[0]);
     const n = supOf(r.k);
-    li.append(el('b', '', r.k), el('span', '', ` · ${r.s} · demand ${fmt(r.v)}, ${r.c == null ? 'no 30-day figure' : (r.c >= 0 ? '+' : '') + r.c + '% in 30 days'}${n != null ? ' · ' + n + ' listings counted' : ''}`), el('br'),
+    li.append(el('b', '', r.k), el('span', '', ` · ${r.s} · demand ${fmt(r.v)}${pmTxt(r.k) ? ' · ' + pmTxt(r.k) : ''}, ${r.c == null ? 'no 30-day figure' : (r.c >= 0 ? '+' : '') + r.c + '% in 30 days'}${n != null ? ' · ' + n + ' listings counted' : ''}`), el('br'),
       el('span', 'mut', (yrs.length ? 'Years: ' + yrs.join(', ') : 'No year searched in recond age') + (ver.length ? ' · Versions: ' + ver.join(', ') : '') + ' · Most searched in ' + r.g.slice(0, 2).map(g => g[0]).join(', ')));
     return li; }));
 }
@@ -283,7 +291,7 @@ function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; retur
     .sort((a, b) => o === 'v' ? b.v - a.v : o === 'c' ? (b.c ?? -1e9) - (a.c ?? -1e9) : o === 'sup' ? (perL(b) ?? -1) - (perL(a) ?? -1) : bet(b) - bet(a));
   const max = Math.max(...MR.rows.map(r => r.v), 1);
   $('mcards').replaceChildren(...rows.map(r => { const d = el('div', 'mc'); const h = el('h3'); const tg = el('span', 'chips'); tg.append(el('span', 'chip', r.s)); if (r.n) tg.append(el('span', 'chip nw', 'also sold new')); h.append(el('span', '', r.k), tg); d.append(h);
-    d.append(row('Demand', r.v, max, 'var(--acc)'));
+    d.append(row('Demand', r.v, max, 'var(--acc)')); { const t = pmTxt(r.k); if (t) d.append(el('p', 'pm', t)); }
     d.append(el('p', r.c == null ? 'mut' : r.c >= 0 ? 'up' : 'down', chg(r.c)));
     const chips = (lbl, xs, cls) => { const w = el('div'); w.append(el('div', 'lbl', lbl)); const c = el('div', 'chips');
       c.append(...(xs.length ? xs.map(([t, n]) => { const s = el('span', 'chip ' + (cls ? cls(t) : ''), t); if (n) { s.append(' ', el('small', '', String(n))); } return s; }) : [el('span', 'mut', 'None in the top searches')])); w.append(c); return w; };
@@ -298,13 +306,41 @@ function bring(){ if (!MR) { $('bsrc').textContent = 'No model data yet.'; retur
     const a1 = el('a', '', 'Carlist'); a1.href = 'https://www.carlist.my/recon-cars-for-sale/malaysia?keyword=' + q; a1.target = '_blank'; a1.rel = 'noopener';
     const a2 = el('a', '', 'Mudah'); a2.href = 'https://www.mudah.my/malaysia/cars-for-sale?q=' + q; a2.target = '_blank'; a2.rel = 'noopener';
     const inp = el('input'); inp.type = 'number'; inp.min = '0'; inp.inputMode = 'numeric'; inp.placeholder = 'Listings'; inp.setAttribute('aria-label', 'Recond listings you counted for ' + r.k); inp.value = supOf(r.k) ?? '';
-    const out = el('span', 'mut'); const upd = () => { const p = perL(r); out.textContent = p == null ? '' : `${fmt(p)} demand per 100 listings`; };
+    const out = el('span', 'mut'); const upd = () => { const p = perL(r); const pm = perMonth(r.k), n = supOf(r.k); out.textContent = p == null ? '' : pm && n ? `≈ ${nfmt(pm.n / n)} searches a month per listing` : `${fmt(p)} demand per 100 listings`; };
     inp.onchange = () => { supSet(r.k, inp.value.trim()); upd(); bringShort(); }; upd();
     sup.append(a1, a2, inp, out); d.append(sup);
     if (r.r.length) d.append(el('p', 'mut', 'Rising: ' + r.r.slice(0, 3).join('; ')));
     return d; }));
   if (!rows.length) $('mcards').replaceChildren(el('p', 'mut', 'No models match.')); }
 ['seg', 'msort', 'small', 'incNew'].forEach(i => $(i).onchange = bring);
+// searches per month: one Keyword Planner number scales the Trends scores (kept in this browser only)
+const lsG = k => { try { return localStorage.getItem(k); } catch { return null; } }, lsS = (k, v) => { try { v == null || v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+const kpMap = () => { try { return JSON.parse(lsG('kp') || '{}'); } catch { return {}; } };
+const calA = () => { const v = +(lsG('cal:alphard') || 0); return v > 0 ? v : (kpMap().alphard || 0); };
+const roundN = n => n >= 10000 ? Math.round(n / 1000) * 1000 : n >= 1000 ? Math.round(n / 100) * 100 : n >= 100 ? Math.round(n / 10) * 10 : Math.round(n);
+const nfmt = n => roundN(n).toLocaleString('en-US');
+function perMonth(k, score){ const kp = kpMap()[k]; if (kp != null) return { n: kp, exact: true };
+  const A = calA(), al = MR?.rows.find(x => x.k === 'alphard'); if (!A || !al) return null;
+  const v = score ?? MR.rows.find(x => x.k === k)?.v; if (v == null) return null; return { n: v / al.v * A, exact: false }; }
+const pmTxt = (k, score) => { const p = perMonth(k, score); return p ? (p.exact ? '' : '≈ ') + nfmt(p.n) + ' searches a month' + (p.exact ? ' (Keyword Planner)' : '') : ''; };
+function parseKP(text){ const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/); const sep = lines.find(l => l.includes('\t')) ? '\t' : ',';
+  const split = l => sep === '\t' ? l.split('\t') : (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(x => x.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
+  const hi = lines.findIndex(l => /keyword/i.test(l) && /monthly searches/i.test(l)); if (hi < 0) return null;
+  const h = split(lines[hi]).map(x => x.trim().toLowerCase()), ki = h.findIndex(x => x === 'keyword'), vi = h.findIndex(x => x.startsWith('avg. monthly searches') || x.startsWith('avg monthly searches'));
+  if (ki < 0 || vi < 0) return null; const out = {};
+  lines.slice(hi + 1).forEach(l => { const c = split(l); const k = (c[ki] || '').trim().toLowerCase(); let v = (c[vi] || '').trim(); if (!k || !v) return;
+    const m = v.replace(/,/g, '').match(/^([\d.]+)\s*([KM])?\s*(?:[–-]\s*([\d.]+)\s*([KM])?)?$/i); if (!m) return;
+    const num = (x, u) => +x * (u ? (u.toUpperCase() === 'K' ? 1e3 : 1e6) : 1); let n = num(m[1], m[2] || m[4]); if (m[3]) n = Math.sqrt(n * num(m[3], m[4])); out[k] = Math.round(n); });
+  return Object.keys(out).length ? out : null; }
+function calInit(){ $('calA').value = lsG('cal:alphard') || '';
+  const kp = kpMap(), nk = Object.keys(kp).length, A = calA();
+  $('calNote').textContent = !A && !nk ? 'Not set yet. Scores still work for ranking; numbers appear once you add one.'
+    : `${nk ? nk + ' keywords loaded from Keyword Planner. ' : ''}${A ? 'Alphard = ' + nfmt(A) + ' searches a month, so a demand score of 10 ≈ ' + nfmt(A / (MR.rows.find(x => x.k === 'alphard')?.v || 1) * 10) + '. ' : ''}Estimates are rough: Trends rounds small numbers and Keyword Planner gives ranges unless ads are running.`; }
+$('calA').onchange = () => { lsS('cal:alphard', $('calA').value.trim()); all(); };
+$('kpFile').onchange = async () => { const f = $('kpFile').files[0]; if (!f) return; const buf = await f.arrayBuffer(); const b = new Uint8Array(buf);
+  const txt = new TextDecoder(b[0] === 0xFF && b[1] === 0xFE ? 'utf-16le' : b[0] === 0xFE && b[1] === 0xFF ? 'utf-16be' : 'utf-8').decode(buf);
+  const m = parseKP(txt); if (!m) { $('calNote').textContent = 'Could not read that file. Download it from Keyword Planner as CSV and try again.'; return; }
+  lsS('kp', JSON.stringify({ ...kpMap(), ...m })); all(); };
 // supply counts typed by the user (kept in this browser only)
 const supKey = k => 'sup:' + k;
 const supOf = k => { try { const v = localStorage.getItem(supKey(k)); return v === null || v === '' ? null : +v; } catch { return null; } };
@@ -355,6 +391,7 @@ function social(){ const SO = MR?.social; if (!SO) return;
     if (pic >= 1.15) tips.push('Photo-led: people look at pictures of it. Use Instagram and Facebook photo carousels with interior shots.');
     if (vid < 1.15 && pic < 1.15) tips.push('Search-led: buyers look it up to compare and check prices. Put price, year and spec in Facebook and Marketplace listings and in the website text.'); }
   if (so.ytg?.length) tips.push('Watched most on YouTube in ' + so.ytg.join(', ') + '. Target those states in paid video.');
+  { const t = pmTxt(k); if (t) tips.unshift('Google: ' + t + '.'); }
   $('sverdict').textContent = tips.join(' ');
   const q = encodeURIComponent(k), tag = k.replace(/[^\p{L}\p{N}]+/gu, '');
   const L = [['TikTok', 'https://www.tiktok.com/tag/' + tag], ['Instagram', 'https://www.instagram.com/explore/tags/' + tag + '/'], ['YouTube', 'https://www.youtube.com/results?search_query=' + q + '+malaysia'], ['Facebook', 'https://www.facebook.com/search/top?q=' + q + '%20recond']];
@@ -365,7 +402,7 @@ function social(){ const SO = MR?.social; if (!SO) return;
 }
 $('smodel').onchange = social;
 $('bst').onchange = extras; $('incNew').addEventListener('change', extras);
-function all(){ bring(); extras(); social(); overview(); states(); list(); compare(); posts(); brand(); }
+function all(){ calInit(); bring(); extras(); social(); overview(); states(); list(); compare(); posts(); brand(); }
 $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);
