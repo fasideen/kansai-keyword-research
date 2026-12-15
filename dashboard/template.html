@@ -134,6 +134,15 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px
   <p class="mut">Over 12 months a few days barely moves the interest. Use "30-day change" in the keyword list for what is moving now.</p></div>
 </section>
 <section id="tab-posts" hidden>
+ <div class="card"><h2>Where to post each model</h2>
+  <div class="ctl"><label class="mut" for="smodel">Model</label><select id="smodel"></select></div>
+  <p class="mut">How much people look for this model on Google, YouTube and Google Images, each compared with Alphard (100). A higher YouTube or Images score than Google means video or photos pull more attention for this model.</p>
+  <div id="schan" style="display:grid;gap:4px"></div>
+  <p class="note" id="sverdict"></p>
+  <div><b style="font-size:14px">Check what is already posted</b><div class="sup" id="slinks" style="margin-top:6px"></div></div></div>
+ <div class="card"><h2>Biggest audiences in Malaysia</h2>
+  <p class="mut" id="psrc"></p>
+  <div id="plat" style="display:grid;gap:8px"></div></div>
  <div class="card"><h2>Keywords for a post</h2>
   <div class="ctl"><label class="mut" for="model">Model or topic</label><select id="model"></select></div>
   <p class="mut">Built from the search data: what people type with this keyword, plus the general recond words for each language.</p>
@@ -330,8 +339,33 @@ function extras(){ if (!MR) return;
   $('bstList').replaceChildren(...rows.map(r => row(r.k, r.x, m, 'var(--c0)', fmt(r.x))));
   $('newn').replaceChildren(...(MR.monthly?.newnames || []).map(n => { const d = el('div'); d.append(el('b', '', n.k), el('span', '', ` · ${fmt(n.v)}${n.c == null ? '' : ', ' + (n.c >= 0 ? '+' : '') + n.c + '% in 30 days'}`), el('br'), el('span', 'mut', `Searched next to ${n.near}. ${n.note}.`)); return d; }));
 }
+
+// where to post
+function social(){ const SO = MR?.social; if (!SO) return;
+  const rows = MR.rows.filter(r => SO.models[r.k]).sort((a, b) => b.v - a.v);
+  opt($('smodel'), rows.map(r => r.k), true); const k = $('smodel').value, r = MR.rows.find(x => x.k === k), so = SO.models[k]; if (!r || !so) return;
+  const al = MR.rows.find(x => x.k === 'alphard')?.v || 1, web = r.v / al * 100;
+  const ch = [['Google search', web], ['YouTube', so.yt], ['Google Images', so.img ?? 0]]; const mx = Math.max(...ch.map(c => c[1]), 1);
+  $('schan').replaceChildren(...ch.map(([n, v], i) => row(n, v, mx, ['var(--c0)', 'var(--c1)', 'var(--c2)'][i], fmt(v))));
+  const tiny = web < 5 && so.yt < 5;
+  const vid = so.yt / Math.max(web, 1), pic = (so.img ?? 0) / Math.max(web, 1);
+  const tips = [];
+  if (tiny) tips.push('Too few searches on any channel to compare. Post it as part of general recond content.');
+  else { if (vid >= 1.15) tips.push('Video-led: people watch this model more than they search it. Put it first on TikTok, YouTube and Reels (walkaround, sound, price reveal).');
+    if (pic >= 1.15) tips.push('Photo-led: people look at pictures of it. Use Instagram and Facebook photo carousels with interior shots.');
+    if (vid < 1.15 && pic < 1.15) tips.push('Search-led: buyers look it up to compare and check prices. Put price, year and spec in Facebook and Marketplace listings and in the website text.'); }
+  if (so.ytg?.length) tips.push('Watched most on YouTube in ' + so.ytg.join(', ') + '. Target those states in paid video.');
+  $('sverdict').textContent = tips.join(' ');
+  const q = encodeURIComponent(k), tag = k.replace(/[^\p{L}\p{N}]+/gu, '');
+  const L = [['TikTok', 'https://www.tiktok.com/tag/' + tag], ['Instagram', 'https://www.instagram.com/explore/tags/' + tag + '/'], ['YouTube', 'https://www.youtube.com/results?search_query=' + q + '+malaysia'], ['Facebook', 'https://www.facebook.com/search/top?q=' + q + '%20recond']];
+  $('slinks').replaceChildren(...L.map(([n, u]) => { const a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; }));
+  const P = SO.platforms; $('psrc').textContent = 'Millions of people each platform can reach with ads. Source: ' + P.source + '.';
+  const pm = Math.max(...P.rows.map(x => x[1]));
+  $('plat').replaceChildren(...P.rows.map(([n, m, who, use]) => { const d = el('div'); d.append(row(n, m, pm, 'var(--c0)', m + 'M')); d.append(el('p', 'mut', (who ? who + '. ' : '') + use)); return d; }));
+}
+$('smodel').onchange = social;
 $('bst').onchange = extras; $('incNew').addEventListener('change', extras);
-function all(){ bring(); extras(); overview(); states(); list(); compare(); posts(); brand(); }
+function all(){ bring(); extras(); social(); overview(); states(); list(); compare(); posts(); brand(); }
 $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);

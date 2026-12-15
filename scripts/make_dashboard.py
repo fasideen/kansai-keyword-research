@@ -24,7 +24,7 @@ for f in sorted(pathlib.Path('data/models').glob('*.raw.json')):
     for r in rows:
         r['s'] = mm.get(r['k'], {}).get('segment', 'Other'); r['n'] = mm.get(r['k'], {}).get('sold_new_locally') == 'yes'
     run = {'date': f.name[:10], 'rows': rows}
-    for extra in ('monthly', 'geo'):  # optional: 5-year monthly series, generations, year ranks, new names; full state map
+    for extra in ('monthly', 'geo', 'social'):  # optional: 5-year monthly series, generations, year ranks, new names; full state map
         x = f.with_name(f.name[:10] + '.' + extra + '.json')
         if x.exists():
             run[extra] = json.load(open(x, encoding='utf-8'))
