@@ -20,11 +20,35 @@ harga kereta,BM,Price
 beli kereta,BM,Buy used
 jual kereta,BM,Sell / trade-in
 kereta terpakai,BM,Buy used
-alphard,EN,Model
-vellfire,EN,Model
+alphard,EN,Model (in stock)
+vellfire,EN,Model (in stock)
 harrier,EN,Model
-gr yaris,EN,Model
-civic type r,EN,Model
+gr yaris,EN,Model (in stock)
+civic type r,EN,Model (in stock)
 prius,EN,Model
 nissan serena,EN,Model
 used car,EN,Buy used (benchmark)
+land cruiser,EN,Model (in stock)
+lexus rx,EN,Model (in stock)
+lexus lm,EN,Model (in stock)
+toyota crown,EN,Model (in stock)
+supra,EN,Model (in stock)
+defender,EN,Model (in stock)
+g63,EN,Model (in stock)
+porsche 911,EN,Model (in stock)
+harga alphard,BM,Model price
+harga vellfire,BM,Model price
+alphard recond,EN,Model + recond
+vellfire recond,EN,Model + recond
+land cruiser 250,EN,Model (in stock)
+gr yaris malaysia,EN,Model price
+alphard 40,EN,Model (in stock)
+埃尔法,中文,Model (in stock)
+雷克萨斯,中文,Brand
+丰田,中文,Brand
+kansai group,EN,Your brand
+recond malaysia,EN,Recond
+auction sheet,EN,Recond
+carsome,EN,Competitor
+mytukar,EN,Competitor
+carro,EN,Competitor

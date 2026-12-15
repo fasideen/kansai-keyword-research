@@ -14,7 +14,8 @@ for d in sorted(p for p in pathlib.Path('data').iterdir() if p.is_dir() and re.f
     for r in kws:  # older runs: fill language/intent from meta
         m = meta.get(r['keyword'], {})
         r.setdefault('change_30d', ''); r['language'] = r.get('language') or m.get('language', ''); r['intent'] = r.get('intent') or m.get('intent', '')
-    runs.append({'date': d.name, 'keywords': kws, 'states': rd('keyword_states.csv')})
+    note = (d / 'NOTE.txt').read_text(encoding='utf-8').strip() if (d / 'NOTE.txt').exists() else ''
+    runs.append({'date': d.name, 'keywords': kws, 'states': rd('keyword_states.csv'), 'note': note})
 tpl = open('dashboard/template.html', encoding='utf-8').read()
 js = json.dumps({'runs': runs}, ensure_ascii=False).replace('</', '<\\/')
 html = tpl.replace('/*DATA*/null', js)

@@ -1,30 +1,54 @@
-keyword,language,intent,interest_vs_used_car,change_30d,top_state,top_state_13dec,interest_13dec,related_searches
-recond car,EN,Recond,5.8,too few searches,Sarawak,Sarawak,3.8,
+keyword,language,intent,interest_vs_used_car,change_30d,top_state,top_state_prev,interest_prev,related_searches
+recond car,EN,Recond,5.8,too few searches,Sarawak,Sarawak,3.8,recond car malaysia; recond car meaning
 kereta recond,BM,Recond,0.5,too few searches,Kelantan,Terengganu,0.5,
-kereta second hand,BM,Buy used,11.5,+192%,Putrajaya,Kelantan,11.3,cara beli kereta second hand (+60%)
-car auction,EN,Auction,11.5,too few searches,Kedah,Selangor,11.3,malaysia car auction; car auction japan; cimb car auction; pickle car auction (rising); nilai popular car auction list (rising)
-lelong kereta,BM,Auction,3.8,too few searches,Kedah,Putrajaya,3.8,kereta lelong jpj; kereta lelong kastam
-japan used car,EN,Recond,1.9,too few searches,Selangor,Selangor,1.9,
+kereta second hand,BM,Buy used,11.5,+206%,Putrajaya,Kelantan,11.3,cara beli kereta second hand (+60%)
+car auction,EN,Auction,11.5,too few searches,Johor,Selangor,11.3,ncm car auction (+140%); pickle car auction (+80%)
+lelong kereta,BM,Auction,3.8,too few searches,Kedah,Putrajaya,3.8,kereta lelong bank; jpj lelong kereta; kereta lelong kastam
+japan used car,EN,Recond,1.9,too few searches,Selangor,Selangor,1.9,japan used car website
 kereta murah,BM,Price,42.3,+23%,Malacca,Malacca,41.5,kereta secondhand murah (+180%); kereta murah bawah 2k (+60%); lesen kereta murah (+50%)
-mudah kereta,BM,Marketplace,7.7,too few searches,Kelantan,Terengganu,9.4,
-used car near me,EN,Maps / near me,6.7,too few searches,Kuala Lumpur,Kuala Lumpur,6.5,used car dealer near me
+mudah kereta,BM,Marketplace,7.7,too few searches,Kelantan,Terengganu,9.4,my mudah kereta; mudah kereta terpakai
+used car near me,EN,Maps / near me,6.7,too few searches,Kuala Lumpur,Kuala Lumpur,6.5,used car dealer near me; used car dealerships near me
 car showroom,EN,Maps / near me,6.7,too few searches,Kuala Lumpur,Kuala Lumpur,6.5,
-used car dealer,EN,Maps / near me,0.5,too few searches,Sabah,Sabah,3.2,
-recond,EN/BM,Recond,26.9,+34%,Putrajaya,Labuan,26.4,recond car malaysia; maksud recond; recond meaning; pmh recond (rising)
-carlist,EN,Marketplace,123.1,-12%,Selangor,Selangor,122.6,carlist used cars (+80%)
-mudah my,EN/BM,Marketplace,90.4,-8%,Kelantan,Kelantan,90.6,mudah my car for sale malaysia (+300%); my mudah car (+50%)
-二手车,中文,Buy used,23.1,-47%,Johor,Johor,22.6,懂车帝 二手车 (+250%); 中国 二手车 (+160%)
-日本车,中文,Recond,3.8,too few searches,Johor,Johor,4.3,
+used car dealer,EN,Maps / near me,0.5,too few searches,Sabah,Sabah,3.2,used car dealer near me
+recond,EN/BM,Recond,26.9,+34%,Putrajaya,Labuan,26.4,recond car; kereta recond; recond car malaysia; maksud recond
+carlist,EN,Marketplace,123.1,-12%,Selangor,Selangor,122.6,carlist used cars (+70%)
+mudah my,EN/BM,Marketplace,90.4,-8%,Kelantan,Kelantan,90.6,mudah my car for sale malaysia (+300%); mudah my car (+40%)
+二手车,中文,Buy used,24.0,-47%,Johor,Johor,22.6,懂车帝 二手车 (+250%); 中国 二手车 (+140%)
+日本车,中文,Recond,3.8,too few searches,Johor,Johor,4.3,日本车 品牌
 二手车 马来西亚,中文,Buy used,0.5,too few searches,Malacca,Malacca,2.2,马来西亚 二手车 网 (+70%)
-harga kereta,BM,Price,190.7,+3%,Kelantan,Kelantan,188.9,"harga lesen kereta 2026 (+2,800%); harga kereta perodua 2026 (+2,300%); harga kereta saga baru (+110%)"
-beli kereta,BM,Buy used,48.8,+14%,Perlis,Perlis,48.9,beli kereta cash (+40%)
-jual kereta,BM,Sell / trade-in,41.9,+53%,Sabah,Sabah,40,jual kereta lama (+60%)
-kereta terpakai,BM,Buy used,16.3,too few searches,Perlis,Perlis,15.6,cik din kereta terpakai (+50%)
-alphard,EN,Model,176.2,+1%,Johor,Johor,174.4,"toyota alphard vs chinese mpvs (Breakout); alphard 2026 (+1,500%)"
-vellfire,EN,Model,111.9,-4%,Pahang,Selangor,109.3,toyota vellfire hybrid malaysia (Breakout); vellfire hybrid (+180%); sewa vellfire sehari (+150%)
+harga kereta,BM,Price,190.7,+3%,Kelantan,Kelantan,188.9,"harga lesen kereta 2026 (+2,750%); harga kereta perodua 2026 (+2,250%); harga kereta saga baru (+110%)"
+beli kereta,BM,Buy used,48.8,+14%,Perlis,Perlis,48.9,beli kereta cash (+50%)
+jual kereta,BM,Sell / trade-in,41.9,+53%,Sabah,Sabah,40,jual kereta lama (+80%)
+kereta terpakai,BM,Buy used,16.3,too few searches,Perlis,Perlis,15.6,cik din kereta terpakai (+60%)
+alphard,EN,Model (in stock),176.2,+1%,Johor,Johor,174.4,"toyota alphard vs chinese mpvs (Breakout); alphard 2026 (+1,500%)"
+vellfire,EN,Model (in stock),111.9,-4%,Pahang,Selangor,109.3,toyota vellfire hybrid malaysia (Breakout); vellfire hybrid (+180%); sewa vellfire sehari (+150%)
 harrier,EN,Model,100.0,+3%,Sarawak,Sarawak,100,harrier 2026 (+650%); toyota harrier 2021 price (+90%)
-gr yaris,EN,Model,44.2,+22%,Selangor,Perlis,43.4,gr yaris 2026 (+950%); gr yaris rc (+110%); gr yaris body kit (+100%)
-civic type r,EN,Model,28.8,+129%,Negeri Sembilan,Negeri Sembilan,28.3,civic type r 2027 (Breakout); honda civic type r harga (+50%)
-prius,EN,Model,30.8,+236%,Penang,Penang,30.2,"2026 prius (+1,000%); prius 2023 (+160%); new toyota prius (+80%)"
-nissan serena,EN,Model,48.1,+18%,Perlis,Malacca,47.2,nissan serena 2026 (+650%); nissan serena e power (+200%); nissan serena japan (+160%)
+gr yaris,EN,Model (in stock),44.2,+22%,Selangor,Perlis,43.4,"2026 toyota gr yaris (+1,400%); gr yaris 2026 (+850%); pandem gr yaris (+130%)"
+civic type r,EN,Model (in stock),28.8,+130%,Negeri Sembilan,Negeri Sembilan,28.3,civic type r 2027 (Breakout); civic type r 3 door (Breakout)
+prius,EN,Model,30.8,+233%,Penang,Penang,30.2,"prius 2026 (+1,050%); prius 2023 (+170%); new toyota prius (+90%)"
+nissan serena,EN,Model,48.1,+17%,Perlis,Malacca,47.2,nissan serena 2026 (+550%); nissan serena e power (+200%); nissan serena japan (+140%)
+land cruiser,EN,Model (in stock),67.3,+6%,Sabah,,,land cruiser 2026 (+550%); land cruiser j300 (+350%)
+lexus rx,EN,Model (in stock),25.0,+463%,Penang,,,lexus rx 2027 (Breakout); lexus rx 500h f sport price (Breakout); lexus rx 2026 (+650%)
+lexus lm,EN,Model (in stock),0.5,too few searches,Negeri Sembilan,,,lexus lm 500h (+50%)
+toyota crown,EN,Model (in stock),32.7,+8%,Penang,,,toyota crown 2026 (+450%); toyota crown hp (+160%)
+supra,EN,Model (in stock),98.1,-7%,Sarawak,,,"supra 2026 (+800%); toyota supra a80 (+130%); also matches ""supra stream"" (not cars)"
+defender,EN,Model (in stock),101.9,-11%,Selangor,,,"mixed meaning: also toys and Windows Defender; track ""land rover defender"" next"
+g63,EN,Model (in stock),11.5,+216%,Malacca,,,g63 amg; g63 price; g63 malaysia
+porsche 911,EN,Model (in stock),44.2,-17%,Putrajaya,,,porsche 911 used (+90%); porsche 911 carrera t (+80%)
+harga alphard,BM,Model price,3.8,too few searches,Kelantan,,,harga toyota alphard 2017 (Breakout); harga alphard 2021 (+550%)
+harga vellfire,BM,Model price,0.5,too few searches,Terengganu,,,harga vellfire malaysia; harga vellfire 2025
+alphard recond,EN,Model + recond,0.5,too few searches,Penang,,,
+vellfire recond,EN,Model + recond,0.5,too few searches,Selangor,,,
+land cruiser 250,EN,Model (in stock),0.5,too few searches,Sabah,,,toyota land cruiser 250
+gr yaris malaysia,EN,Model price,3.8,too few searches,Selangor,,,toyota gr yaris price malaysia
+alphard 40,EN,Model (in stock),1.9,too few searches,Johor,,,alphard 40 series
+埃尔法,中文,Model (in stock),0.5,too few searches,Pahang,,,丰田 埃尔法
+雷克萨斯,中文,Brand,1.9,too few searches,Johor,,,雷克萨斯 nx (+400%); 雷克萨斯 rx (+40%)
+丰田,中文,Brand,19.2,+9%,Johor,,,丰田 普拉多 (Breakout); 丰田 gr86 (Breakout)
+kansai group,EN,Your brand,0.5,too few searches,Selangor,,,
+recond malaysia,EN,Recond,3.8,too few searches,Selangor,,,recond car malaysia
+auction sheet,EN,Recond,0.5,too few searches,Kuala Lumpur,,,
+carsome,EN,Competitor,221.6,+0%,Putrajaya,,,carsome putrajaya (+90%); carsome kempas (+70%); carsome juru (+60%)
+mytukar,EN,Competitor,16.2,+283%,Kelantan,,,mytukar near me; mytukar juru
+carro,EN,Competitor,89.2,-3%,Selangor,,,carro malaysia; carro car
 used car,EN,Buy used (benchmark),100.0,-18%,Selangor,Selangor,100,used car near me (+120%); japan used car (+60%)

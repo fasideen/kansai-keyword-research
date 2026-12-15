@@ -22,6 +22,13 @@ Internal tool for Kansai Group: finds which Google searches Malaysians use for r
 - **keyword_states.csv**: for each keyword, 100 = the state where it is the biggest share of searches. Small states can top a list on few searches. For small keywords the leading state changes between pulls (Google samples), so only act on leads that hold for a month.
 - Not available from Trends: real search counts (Google Ads Keyword Planner), the queries that reach kansaigroup.my (Search Console), and Google Maps search terms (Business Profile, never split by state).
 
+## Accuracy rules
+
+- Average at least 2 pulls taken hours apart (Google caches repeat requests, so two pulls minutes apart are identical). Note it in `data/<date>/NOTE.txt`.
+- Trust the 12-month ranking and the top 3 states of big keywords. Treat 30-day change as a direction. Ignore state ranks of keywords under 10.
+- Some words mean other things too ("defender", "supra", "carro"): track the full name next time ("land rover defender", "toyota supra").
+- Update `SEEDS` with the models in stock each month.
+
 ## Refreshing (monthly)
 
 Ask Claude in the Kansai project: "refresh the keywords and compare with last month" (skill `kansai-keyword-research`). By hand:

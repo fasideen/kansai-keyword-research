@@ -1,6 +1,6 @@
 keyword,state,interest
 recond car,Sarawak,100
-recond car,Negeri Sembilan,91
+recond car,Negeri Sembilan,92
 recond car,Penang,87
 recond car,Selangor,87
 recond car,Kedah,72
@@ -8,22 +8,22 @@ recond car,Kelantan,68
 recond car,Kuala Lumpur,67
 recond car,Johor,67
 recond car,Perak,50
-recond car,Pahang,46
+recond car,Pahang,45
 kereta recond,Kelantan,100
-kereta recond,Pahang,78
-kereta recond,Negeri Sembilan,70
-kereta recond,Terengganu,66
-kereta recond,Perak,54
-kereta recond,Kedah,47
-kereta recond,Penang,41
+kereta recond,Pahang,81
+kereta recond,Negeri Sembilan,74
+kereta recond,Terengganu,72
+kereta recond,Perak,56
+kereta recond,Kedah,49
+kereta recond,Penang,42
 kereta recond,Johor,41
-kereta recond,Selangor,33
-kereta recond,Kuala Lumpur,19
+kereta recond,Selangor,34
+kereta recond,Kuala Lumpur,20
 kereta second hand,Putrajaya,100
 kereta second hand,Kelantan,97
 kereta second hand,Pahang,89
 kereta second hand,Perak,86
-kereta second hand,Terengganu,77
+kereta second hand,Terengganu,78
 kereta second hand,Kedah,75
 kereta second hand,Malacca,74
 kereta second hand,Negeri Sembilan,71
@@ -33,8 +33,8 @@ kereta second hand,Johor,48
 kereta second hand,Sarawak,45
 kereta second hand,Penang,35
 kereta second hand,Kuala Lumpur,29
-car auction,Kedah,100
 car auction,Johor,100
+car auction,Kedah,100
 car auction,Selangor,97
 car auction,Kuala Lumpur,91
 car auction,Penang,82
@@ -44,27 +44,28 @@ car auction,Malacca,63
 car auction,Kelantan,63
 car auction,Sarawak,56
 car auction,Pahang,48
-car auction,Sabah,40
+car auction,Sabah,41
 car auction,Terengganu,39
+car auction,Perlis,18
 lelong kereta,Kedah,100
-lelong kereta,Kelantan,90
-lelong kereta,Terengganu,84
-lelong kereta,Johor,61
-lelong kereta,Pahang,60
+lelong kereta,Kelantan,91
+lelong kereta,Terengganu,85
+lelong kereta,Johor,62
+lelong kereta,Pahang,61
 lelong kereta,Malacca,52
-lelong kereta,Selangor,49
+lelong kereta,Selangor,50
 lelong kereta,Perak,49
-lelong kereta,Negeri Sembilan,40
-lelong kereta,Sabah,39
+lelong kereta,Negeri Sembilan,42
+lelong kereta,Sabah,40
 lelong kereta,Sarawak,32
 lelong kereta,Penang,32
-lelong kereta,Kuala Lumpur,30
+lelong kereta,Kuala Lumpur,31
 japan used car,Selangor,100
 japan used car,Malacca,89
 japan used car,Kuala Lumpur,85
 japan used car,Penang,82
 japan used car,Sarawak,71
-japan used car,Johor,42
+japan used car,Johor,44
 japan used car,Sabah,42
 kereta murah,Malacca,100
 kereta murah,Putrajaya,84
@@ -82,10 +83,10 @@ kereta murah,Sarawak,42
 kereta murah,Penang,40
 kereta murah,Kuala Lumpur,37
 mudah kereta,Kelantan,100
-mudah kereta,Terengganu,90
+mudah kereta,Terengganu,91
 mudah kereta,Kedah,83
 mudah kereta,Negeri Sembilan,69
-mudah kereta,Pahang,64
+mudah kereta,Pahang,65
 mudah kereta,Malacca,63
 mudah kereta,Perak,48
 mudah kereta,Sabah,45
@@ -99,24 +100,24 @@ used car near me,Sarawak,94
 used car near me,Selangor,94
 used car near me,Negeri Sembilan,78
 used car near me,Penang,75
-used car near me,Malacca,69
+used car near me,Malacca,68
 used car near me,Kedah,62
 used car near me,Johor,57
 used car near me,Perak,55
 used car near me,Pahang,46
-used car near me,Sabah,42
+used car near me,Sabah,43
 car showroom,Kuala Lumpur,100
 car showroom,Selangor,90
 car showroom,Negeri Sembilan,70
 car showroom,Penang,60
-car showroom,Johor,56
+car showroom,Johor,55
 car showroom,Perak,48
 car showroom,Kedah,46
-car showroom,Malacca,45
+car showroom,Malacca,44
 car showroom,Sarawak,39
 car showroom,Pahang,34
 used car dealer,Sabah,100
-used car dealer,Penang,45
+used car dealer,Penang,46
 used car dealer,Sarawak,43
 used car dealer,Selangor,36
 used car dealer,Kedah,36
@@ -124,8 +125,8 @@ used car dealer,Kuala Lumpur,34
 used car dealer,Johor,34
 used car dealer,Perak,19
 recond,Putrajaya,100
-recond,Selangor,83
-recond,Negeri Sembilan,83
+recond,Selangor,82
+recond,Negeri Sembilan,82
 recond,Kedah,81
 recond,Sarawak,76
 recond,Pahang,72
@@ -147,11 +148,11 @@ carlist,Perak,64
 carlist,Pahang,64
 carlist,Putrajaya,52
 carlist,Kedah,47
-carlist,Kelantan,40
+carlist,Kelantan,41
 carlist,Terengganu,40
 carlist,Labuan,39
 carlist,Sarawak,35
-carlist,Perlis,24
+carlist,Perlis,25
 carlist,Sabah,16
 mudah my,Kelantan,100
 mudah my,Terengganu,97
@@ -159,8 +160,8 @@ mudah my,Negeri Sembilan,89
 mudah my,Malacca,86
 mudah my,Perlis,86
 mudah my,Putrajaya,83
-mudah my,Kedah,83
 mudah my,Pahang,83
+mudah my,Kedah,83
 mudah my,Perak,75
 mudah my,Selangor,72
 mudah my,Penang,70
@@ -176,13 +177,13 @@ mudah my,Sabah,34
 二手车,Sarawak,56
 二手车,Selangor,52
 二手车,Negeri Sembilan,47
-二手车,Kedah,45
-二手车,Pahang,42
+二手车,Kedah,46
+二手车,Pahang,43
 二手车,Sabah,26
 二手车,Terengganu,15
 日本车,Johor,100
 日本车,Kuala Lumpur,74
-日本车,Sarawak,73
+日本车,Sarawak,72
 日本车,Penang,66
 日本车,Selangor,61
 日本车,Perak,53
@@ -221,7 +222,7 @@ beli kereta,Negeri Sembilan,66
 beli kereta,Pahang,65
 beli kereta,Kedah,63
 beli kereta,Sabah,62
-beli kereta,Labuan,59
+beli kereta,Labuan,60
 beli kereta,Putrajaya,58
 beli kereta,Malacca,56
 beli kereta,Perak,53
@@ -281,8 +282,8 @@ vellfire,Pahang,100
 vellfire,Selangor,98
 vellfire,Terengganu,97
 vellfire,Johor,95
-vellfire,Negeri Sembilan,94
-vellfire,Malacca,93
+vellfire,Negeri Sembilan,95
+vellfire,Malacca,94
 vellfire,Kelantan,93
 vellfire,Putrajaya,91
 vellfire,Kedah,87
@@ -290,15 +291,15 @@ vellfire,Perak,85
 vellfire,Penang,84
 vellfire,Kuala Lumpur,74
 vellfire,Sarawak,72
-vellfire,Perlis,71
+vellfire,Perlis,72
 vellfire,Labuan,51
 vellfire,Sabah,48
 harrier,Sarawak,100
 harrier,Selangor,75
 harrier,Malacca,71
 harrier,Penang,68
-harrier,Johor,67
 harrier,Perak,67
+harrier,Johor,67
 harrier,Kelantan,65
 harrier,Kedah,60
 harrier,Negeri Sembilan,57
@@ -306,9 +307,9 @@ harrier,Terengganu,57
 harrier,Pahang,55
 harrier,Sabah,50
 harrier,Perlis,50
-harrier,Kuala Lumpur,49
-harrier,Labuan,40
-harrier,Putrajaya,35
+harrier,Kuala Lumpur,50
+harrier,Labuan,41
+harrier,Putrajaya,36
 gr yaris,Selangor,100
 gr yaris,Labuan,99
 gr yaris,Penang,88
@@ -352,7 +353,7 @@ prius,Sarawak,70
 prius,Pahang,65
 prius,Sabah,64
 prius,Kedah,62
-prius,Kelantan,44
+prius,Kelantan,45
 prius,Terengganu,44
 nissan serena,Perlis,100
 nissan serena,Malacca,97
@@ -369,6 +370,254 @@ nissan serena,Kelantan,57
 nissan serena,Terengganu,56
 nissan serena,Sarawak,39
 nissan serena,Sabah,34
+land cruiser,Sabah,100
+land cruiser,Labuan,85
+land cruiser,Sarawak,85
+land cruiser,Pahang,33
+land cruiser,Johor,32
+land cruiser,Selangor,32
+land cruiser,Kuala Lumpur,31
+land cruiser,Malacca,28
+land cruiser,Perak,28
+land cruiser,Kelantan,28
+land cruiser,Penang,27
+land cruiser,Putrajaya,24
+land cruiser,Negeri Sembilan,24
+land cruiser,Kedah,21
+land cruiser,Terengganu,18
+land cruiser,Perlis,18
+lexus rx,Penang,100
+lexus rx,Johor,90
+lexus rx,Selangor,90
+lexus rx,Sarawak,87
+lexus rx,Kuala Lumpur,77
+lexus rx,Putrajaya,74
+lexus rx,Pahang,73
+lexus rx,Malacca,71
+lexus rx,Negeri Sembilan,71
+lexus rx,Perak,67
+lexus rx,Kedah,47
+lexus rx,Kelantan,36
+lexus rx,Sabah,35
+lexus rx,Terengganu,29
+lexus lm,Negeri Sembilan,100
+lexus lm,Perak,96
+lexus lm,Malacca,96
+lexus lm,Kuala Lumpur,90
+lexus lm,Sarawak,80
+lexus lm,Johor,80
+lexus lm,Selangor,76
+lexus lm,Penang,70
+toyota crown,Penang,100
+toyota crown,Johor,95
+toyota crown,Perlis,95
+toyota crown,Selangor,88
+toyota crown,Kuala Lumpur,80
+toyota crown,Sarawak,79
+toyota crown,Malacca,78
+toyota crown,Perak,70
+toyota crown,Pahang,63
+toyota crown,Sabah,61
+toyota crown,Negeri Sembilan,57
+toyota crown,Kedah,55
+toyota crown,Terengganu,53
+toyota crown,Putrajaya,52
+toyota crown,Kelantan,32
+toyota crown,Labuan,11
+supra,Sarawak,100
+supra,Selangor,87
+supra,Johor,85
+supra,Negeri Sembilan,78
+supra,Malacca,77
+supra,Pahang,75
+supra,Labuan,73
+supra,Sabah,73
+supra,Perlis,71
+supra,Penang,71
+supra,Perak,66
+supra,Kuala Lumpur,65
+supra,Kedah,61
+supra,Terengganu,58
+supra,Kelantan,56
+supra,Putrajaya,54
+defender,Selangor,100
+defender,Kuala Lumpur,99
+defender,Sabah,82
+defender,Labuan,77
+defender,Putrajaya,77
+defender,Penang,75
+defender,Sarawak,73
+defender,Perlis,70
+defender,Pahang,69
+defender,Johor,68
+defender,Perak,68
+defender,Kelantan,63
+defender,Malacca,63
+defender,Negeri Sembilan,61
+defender,Kedah,53
+defender,Terengganu,48
+g63,Malacca,100
+g63,Kuala Lumpur,96
+g63,Selangor,92
+g63,Johor,81
+g63,Penang,80
+g63,Sarawak,73
+g63,Pahang,65
+g63,Negeri Sembilan,64
+g63,Kedah,63
+g63,Kelantan,48
+g63,Perak,48
+g63,Sabah,43
+porsche 911,Putrajaya,100
+porsche 911,Selangor,97
+porsche 911,Kuala Lumpur,95
+porsche 911,Penang,82
+porsche 911,Negeri Sembilan,77
+porsche 911,Sarawak,75
+porsche 911,Johor,73
+porsche 911,Pahang,70
+porsche 911,Perak,64
+porsche 911,Kedah,59
+porsche 911,Malacca,56
+porsche 911,Sabah,52
+porsche 911,Terengganu,50
+porsche 911,Perlis,47
+porsche 911,Kelantan,45
+harga alphard,Kelantan,100
+harga alphard,Terengganu,71
+harga alphard,Malacca,47
+harga alphard,Negeri Sembilan,46
+harga alphard,Pahang,43
+harga alphard,Kedah,39
+harga alphard,Perak,38
+harga alphard,Johor,38
+harga alphard,Penang,36
+harga alphard,Sarawak,32
+harga alphard,Selangor,31
+harga alphard,Sabah,29
+harga alphard,Kuala Lumpur,25
+harga vellfire,Terengganu,100
+harga vellfire,Kedah,90
+harga vellfire,Pahang,83
+harga vellfire,Malacca,80
+harga vellfire,Kelantan,64
+harga vellfire,Perak,54
+harga vellfire,Negeri Sembilan,51
+harga vellfire,Johor,35
+harga vellfire,Penang,30
+harga vellfire,Selangor,27
+harga vellfire,Sabah,22
+harga vellfire,Sarawak,19
+harga vellfire,Kuala Lumpur,14
+alphard recond,Penang,100
+alphard recond,Selangor,70
+alphard recond,Kuala Lumpur,64
+alphard recond,Johor,41
+vellfire recond,Selangor,100
+vellfire recond,Kuala Lumpur,80
+land cruiser 250,Sabah,100
+land cruiser 250,Selangor,51
+land cruiser 250,Penang,44
+land cruiser 250,Kuala Lumpur,41
+land cruiser 250,Sarawak,41
+land cruiser 250,Johor,34
+gr yaris malaysia,Selangor,100
+gr yaris malaysia,Penang,82
+gr yaris malaysia,Kuala Lumpur,78
+gr yaris malaysia,Sabah,63
+gr yaris malaysia,Kedah,63
+gr yaris malaysia,Negeri Sembilan,63
+gr yaris malaysia,Johor,63
+gr yaris malaysia,Pahang,63
+gr yaris malaysia,Sarawak,58
+gr yaris malaysia,Perak,41
+alphard 40,Johor,100
+alphard 40,Sarawak,88
+alphard 40,Penang,73
+alphard 40,Kuala Lumpur,70
+alphard 40,Selangor,61
+alphard 40,Perak,55
+埃尔法,Pahang,100
+埃尔法,Johor,96
+埃尔法,Kuala Lumpur,46
+埃尔法,Perak,46
+埃尔法,Sarawak,37
+埃尔法,Penang,34
+埃尔法,Selangor,31
+雷克萨斯,Johor,100
+雷克萨斯,Kuala Lumpur,92
+雷克萨斯,Sarawak,88
+雷克萨斯,Penang,69
+雷克萨斯,Selangor,57
+雷克萨斯,Perak,53
+丰田,Johor,100
+丰田,Perak,75
+丰田,Sarawak,68
+丰田,Pahang,64
+丰田,Penang,60
+丰田,Kuala Lumpur,51
+丰田,Malacca,48
+丰田,Selangor,44
+丰田,Negeri Sembilan,43
+丰田,Kedah,37
+丰田,Sabah,21
+kansai group,Selangor,100
+recond malaysia,Selangor,100
+recond malaysia,Sarawak,91
+recond malaysia,Negeri Sembilan,89
+recond malaysia,Terengganu,81
+recond malaysia,Johor,79
+recond malaysia,Malacca,77
+recond malaysia,Kuala Lumpur,75
+recond malaysia,Penang,75
+recond malaysia,Perak,70
+recond malaysia,Pahang,52
+auction sheet,Kuala Lumpur,100
+auction sheet,Selangor,83
+carsome,Putrajaya,100
+carsome,Malacca,83
+carsome,Negeri Sembilan,82
+carsome,Selangor,81
+carsome,Pahang,79
+carsome,Kelantan,74
+carsome,Johor,71
+carsome,Perlis,69
+carsome,Kedah,68
+carsome,Perak,63
+carsome,Kuala Lumpur,63
+carsome,Penang,60
+carsome,Terengganu,57
+carsome,Sabah,23
+carsome,Sarawak,23
+carsome,Labuan,22
+mytukar,Kelantan,100
+mytukar,Kedah,88
+mytukar,Johor,83
+mytukar,Malacca,73
+mytukar,Perak,72
+mytukar,Negeri Sembilan,59
+mytukar,Selangor,50
+mytukar,Penang,49
+mytukar,Pahang,43
+mytukar,Terengganu,37
+mytukar,Kuala Lumpur,33
+mytukar,Sabah,21
+mytukar,Sarawak,14
+carro,Selangor,100
+carro,Putrajaya,97
+carro,Malacca,88
+carro,Negeri Sembilan,86
+carro,Penang,83
+carro,Kedah,78
+carro,Pahang,75
+carro,Johor,63
+carro,Kuala Lumpur,60
+carro,Kelantan,59
+carro,Perak,55
+carro,Perlis,43
+carro,Terengganu,40
+carro,Sabah,23
+carro,Sarawak,18
 used car,Selangor,100
 used car,Penang,98
 used car,Putrajaya,92

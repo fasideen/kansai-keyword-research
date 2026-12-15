@@ -55,4 +55,14 @@ globalThis.SEEDS = [
   ['harga kereta', 'beli kereta', 'jual kereta', 'kereta terpakai'],
   ['alphard', 'vellfire', 'harrier', 'vezel'],
   ['gr yaris', 'civic type r', 'prius', 'nissan serena'],
+  // models in stock (Dec 2026), their BM/中文 forms, brand and competitors
+  ['land cruiser', 'lexus rx', 'lexus lm', 'toyota crown'],
+  ['supra', 'defender', 'g63', 'porsche 911'],
+  ['harga alphard', 'harga vellfire', 'alphard recond', 'vellfire recond'],
+  ['land cruiser 250', 'harga land cruiser', 'gr yaris malaysia', 'alphard 40'],
+  ['埃尔法', '威尔法', '雷克萨斯', '丰田'],
+  ['kansai group', 'recond malaysia', 'kereta recond jepun', 'auction sheet'],
+  ['carsome', 'mytukar', 'carro', 'carlist used car'],
 ];
+// Accuracy: Google returns the same numbers for repeat requests within a few hours.
+// Pull once in the morning and once in the afternoon (or on two days) and average them.

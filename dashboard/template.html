@@ -53,7 +53,7 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
 <nav><div class="in" role="tablist">
  <button role="tab" data-t="overview">Overview</button><button role="tab" data-t="states">By state</button>
  <button role="tab" data-t="list">Keyword list</button><button role="tab" data-t="compare">Compare runs</button>
- <button role="tab" data-t="posts">Post keywords</button><button role="tab" data-t="check">Check a keyword</button></div></nav>
+ <button role="tab" data-t="posts">Post keywords</button><button role="tab" data-t="brand">Brand vs others</button></div></nav>
 <main>
 <section id="tab-overview">
  <h1 id="headline">Malaysians search car names and prices, rarely the word "recond"</h1>
@@ -100,10 +100,11 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
   <label for="tags"><b style="font-size:14px">Hashtags</b></label><textarea id="tags"></textarea>
   <div class="ctl"><button class="b p" id="copyTags">Copy hashtags</button><span class="mut" id="copied" aria-live="polite"></span></div></div>
 </section>
-<section id="tab-check" hidden>
- <div class="card"><h2>Check any keyword live</h2>
-  <form class="ctl" id="chk"><input type="search" id="ck" placeholder="e.g. alphard 40 series" aria-label="Keyword"><button class="b p">Check</button></form>
-  <div id="ckOut"></div></div>
+<section id="tab-brand" hidden>
+ <div class="card"><h2>Kansai Group against the big used-car platforms</h2>
+  <p class="mut">Interest on the same scale as everything else (100 = "used car"). Brand searches are the clearest sign the brand is growing; check this every month.</p>
+  <div id="brandBars" style="display:grid;gap:4px"></div>
+  <p class="note" id="brandNote"></p></div>
 </section>
 </main>
 <script>
@@ -140,10 +141,10 @@ opt($('intent'), ['', ...new Set(K.map(r => r.intent))].map(v => [v, v || 'All']
 
 function overview(){
   const s = x => fmt(get(x)?.v ?? 0);
-  $('src').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${R.date}. Interest is relative: 100 = searches for "used car".`;
-  const top = [...K].sort((a, b) => b.v - a.v)[0];
+  $('src').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${R.date}. Interest is relative: 100 = searches for "used car". ${R.note || ''}`;
+  const top = [...K].filter(r => !/Competitor|Marketplace/.test(r.intent)).sort((a, b) => b.v - a.v)[0];
   const mv = K.filter(r => r.v >= 10 && pct(r.change_30d) != null).sort((a, b) => pct(b.change_30d) - pct(a.change_30d));
-  const k = [[top.keyword, 'most searched (' + fmt(top.v) + ')'], [s('recond car'), '"recond car" vs 100 for "used car"'],
+  const k = [[top.keyword, 'most searched car keyword (' + fmt(top.v) + ')'], [s('recond car'), '"recond car" vs 100 for "used car"'],
     [mv[0] ? mv[0].keyword : '—', mv[0] ? 'fastest growing (' + mv[0].change_30d + ')' : 'no 30-day data in this run'], [String(K.length), 'keywords tracked']];
   $('kpis').replaceChildren(...k.map(([b, t]) => { const d = el('div', 'kpi'); d.append(el('b', '', b), el('span', '', t)); return d; }));
   const L = $('lang').value, I = $('intent').value;
@@ -190,30 +191,24 @@ function compare(){ const A = runs[+$('ra').value], B = runs[+$('rb').value];
       .forEach(([x, c], j) => { const td = el('td', c || '', x); td.dataset.l = ['Keyword', 'Before', 'Now', 'Change', 'Top state before', 'Top state now'][j]; tr.append(td); }); return tr; })); }
 // posts
 const BASE = {EN: ['#recondcar', '#usedcarmalaysia', '#japanrecond', '#carforsale'], BM: ['#keretarecond', '#keretaterpakai', '#hargakereta', '#keretamurah'], '中文': ['#二手车', '#日本车', '#马来西亚二手车']};
-function posts(){ const models = K.filter(r => r.intent === 'Model').sort((a, b) => b.v - a.v).map(r => r.keyword);
-  opt($('model'), [...models, ...K.filter(r => r.intent !== 'Model').sort((a, b) => b.v - a.v).map(r => r.keyword)], true);
+function posts(){ const models = K.filter(r => r.intent.startsWith('Model')).sort((a, b) => b.v - a.v).map(r => r.keyword);
+  opt($('model'), [...models, ...K.filter(r => !r.intent.startsWith('Model')).sort((a, b) => b.v - a.v).map(r => r.keyword)], true);
   const k = $('model').value, r = get(k); if (!r) return;
   const rel = (r.related_searches || '').split(';').map(s => s.trim()).filter(Boolean);
   $('rise').replaceChildren(...(rel.length ? rel.map(s => el('span', 'chip', s)) : [el('span', 'mut', 'No related searches in this run.')]));
   const top = statesOf(k).slice(0, 4).map(s => s.state);
   $('where').textContent = top.length ? top.join(', ') + '. Use a location tag or mention delivery to these states.' : 'Not enough data by state.';
   const slug = k.replace(/[^\p{L}\p{N}]+/gu, '');
-  const own = r.intent === 'Model' ? ['#' + slug, '#' + slug + 'malaysia', '#' + slug + 'recond'] : ['#' + slug];
+  const own = r.intent.startsWith('Model') ? ['#' + slug, '#' + slug + 'malaysia', '#' + slug + 'recond'] : ['#' + slug];
   $('tags').value = [...own, ...BASE.EN, ...BASE.BM, ...BASE['中文'], '#kansaigroup'].join(' '); }
 $('copyTags').onclick = async () => { try { await navigator.clipboard.writeText($('tags').value); $('copied').textContent = 'Copied'; } catch { $('tags').select(); $('copied').textContent = 'Select and copy'; } setTimeout(() => $('copied').textContent = '', 1500); };
-// live check
-$('chk').addEventListener('submit', async e => { e.preventDefault(); const q = $('ck').value.trim(); if (!q) return; const out = $('ckOut');
-  out.replaceChildren(el('p', 'mut', 'Checking Google Trends…'));
-  try { const r = await fetch('api/trends?q=' + encodeURIComponent(q)); if (!r.ok) throw new Error(r.status);
-    const d = await r.json(); const wrap = el('div'); wrap.style.cssText = 'display:grid;gap:10px';
-    wrap.append(el('p', '', `"${q}": ${fmt(d.interest)} vs 100 for "used car" (12 months)` + (d.change_30d ? `, ${d.change_30d} in the last 30 days.` : '.')));
-    const g = el('div'); g.style.cssText = 'display:grid;gap:4px'; g.append(...(d.states || []).map(s => row(s.state, s.value, 100, C.EN))); wrap.append(g);
-    if (d.rising?.length) { const c = el('div', 'chips'); c.append(...d.rising.map(x => el('span', 'chip', x))); wrap.append(el('b', '', 'Rising searches'), c); }
-    out.replaceChildren(wrap);
-  } catch (err) { const n = el('div', 'note'); n.append(el('p', '', 'Live checks are not switched on yet.'),
-      el('p', 'mut', 'This needs a Google Trends data key (SerpApi) and the tool hosted on Vercel. Until then, ask Claude to add the keyword to the next refresh.')); out.replaceChildren(n); } });
 
-function all(){ overview(); states(); list(); compare(); posts(); }
+function brand(){ const ks = K.filter(r => /Your brand|Competitor/.test(r.intent) || r.keyword === 'carlist' || r.keyword === 'mudah my').sort((a, b) => b.v - a.v);
+  const max = Math.max(...ks.map(r => r.v), 1);
+  $('brandBars').replaceChildren(...(ks.length ? ks.map(r => row(r.keyword, r.v, max, r.intent === 'Your brand' ? 'var(--acc)' : 'var(--c0)')) : [el('p', 'mut', 'This run did not track brand searches.')]));
+  const kg = get('kansai group');
+  $('brandNote').textContent = kg ? `"kansai group" is ${kg.v < 1 ? 'under 1' : fmt(kg.v)} on this scale, so too small for Google Trends to chart yet. Growing it is the goal: every post, page and review that says "Kansai Group" adds to it.` : 'Add "kansai group" to the next refresh to track the brand.'; }
+function all(){ overview(); states(); list(); compare(); posts(); brand(); }
 $('run').onchange = () => { R = runs[+$('run').value]; K = kwOf(R); all(); };
 ['lang', 'intent'].forEach(i => $(i).onchange = overview);
 ['state', 'pick'].forEach(i => $(i).onchange = states);
