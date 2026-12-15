@@ -10,7 +10,9 @@ Internal tool for Kansai Group: finds which Google searches Malaysians use for r
 | `scripts/build.py` | Turns a pull into `keywords.csv` + `keyword_states.csv` and compares it with the previous run |
 | `data/keyword_meta.csv` | Language and intent for each keyword. Add new keywords here |
 | `data/YYYY-MM-DD/` | One folder per run: `raw.tsv` (the pull), `keywords.csv`, `keyword_states.csv` |
-| `dashboard/index.html` | Page of the "Recond car keywords by state" dashboard (claude.ai artifact) |
+| `dashboard/index.html` | **Open this.** Standalone dashboard with the latest run built in: double-click to open in any browser, works on phones |
+| `dashboard/template.html` | Template for it; `scripts/make_dashboard.py` fills in the data |
+| `dashboard/claude-artifact-page.html` | Page of the claude.ai version of the dashboard (only works inside Claude) |
 
 ## How the numbers work
 
@@ -28,6 +30,6 @@ Ask Claude in the Kansai project: "refresh the keywords and compare with last mo
 2. Paste `collector/trends-collector.js`, then run `let S = await runBatches(SEEDS)` (run again if it says time limit). Add new models to `SEEDS` and to `data/keyword_meta.csv`.
 3. Save the output as `data/<today>/raw.tsv` (keyword, interest, 30-day change, states, rising searches; tab separated).
 4. Run `python3 scripts/build.py data/<today> data/<last run>`. It writes the CSVs and prints what moved.
-5. Upload the two CSVs to the dashboard and commit the new folder.
+5. Run `python3 scripts/make_dashboard.py data/<today>` to rebuild `dashboard/index.html`, then commit the new folder.
 
 Google limits requests: if a batch returns 429, wait a minute and rerun only that batch.

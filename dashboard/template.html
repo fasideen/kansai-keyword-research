@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recond car keywords by state</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#141a22;--mut:#5b6675;--card:#fff;--line:#e3e7ec;--track:#eef1f4;--c0:#2a6fdb;--c1:#d7263d;--c2:#e8a317;--c3:#7a5cc9}
+@media(prefers-color-scheme:dark){:root{--bg:#11151a;--ink:#e8ecf1;--mut:#9aa5b3;--card:#1a2028;--line:#2a323d;--track:#252c36}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,"Noto Sans SC",sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:18px}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.15;margin:0}
+h2{font-size:18px;margin:0 0 6px}
+p{margin:0}.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;min-height:22px}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{height:12px;background:var(--track);border-radius:3px;overflow:hidden}.bar{height:100%;border-radius:3px}
+.val{text-align:end;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:#1a7f37}.down{color:#c62828}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em}
+ thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0 2px 8.5em;position:relative}
+ td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mut)}}
+</style></head><body><main>
+<header style="display:grid;gap:8px">
+<h1>Malaysians search car names and prices, rarely the word "recond"</h1>
+<p id="lead"></p>
+<p class="mut" id="src"></p>
+</header>
+<section class="grid">
+ <div class="card"><h2>How often each keyword is searched</h2>
+  <div class="ctl"><label class="mut" for="lang">Language</label><select id="lang"><option value="">All</option><option value="EN">English</option><option value="BM">Bahasa Melayu</option><option value="中文">中文</option></select></div>
+  <div class="legend"><span><i style="background:var(--c0)"></i>EN</span><span><i style="background:var(--c1)"></i>BM</span><span><i style="background:var(--c2)"></i>中文</span><span><i style="background:var(--c3)"></i>EN/BM</span></div>
+  <div id="kw" style="display:grid;gap:4px"></div></div>
+ <div class="card"><h2>Which states search it most</h2>
+  <div class="ctl"><label class="mut" for="pick">Keyword</label><select id="pick"></select></div>
+  <p class="mut">100 = the state where this keyword is the biggest share of searches. Small states can top the list on few searches.</p>
+  <div id="st" style="display:grid;gap:4px"></div></div>
+</section>
+<section class="card"><h2>Keyword list</h2>
+ <p class="mut">"30-day change" compares the last 30 days with the 30 days before. Rising searches are growing fastest.</p>
+ <div class="scroll"><table><thead><tr><th>Keyword</th><th>Lang</th><th>Intent</th><th>Interest</th><th>30-day change</th><th>Top state</th><th>Rising searches</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</main>
+<script>
+{
+const DATA = /*DATA*/null;
+const C = {EN:'var(--c0)', BM:'var(--c1)', '中文':'var(--c2)', 'EN/BM':'var(--c3)'};
+const fmt = v => v < 1 ? '<1' : String(+(+v).toFixed(1));
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const kws = DATA.keywords.map(r => ({...r, v: +r.interest_vs_used_car}));
+const get = k => kws.find(r => r.keyword === k);
+document.getElementById('lead').textContent = `On Google Search over the past 12 months, "recond car" drew ${fmt(get('recond car')?.v ?? 0)} for every 100 searches of "used car", while "alphard" drew ${fmt(get('alphard')?.v ?? 0)} and "harga kereta" ${fmt(get('harga kereta')?.v ?? 0)}.`;
+document.getElementById('src').textContent = `Google Trends, Malaysia, web search, past 12 months, pulled ${DATA.date}. Interest is relative: 100 = the volume of "used car".`;
+const row = (label, v, max, color) => { const r = el('div', 'row'); const a = el('span', '', label); a.title = label;
+  const t = el('div', 'trk'); const b = el('div', 'bar'); b.style.width = Math.max(1, v / max * 100) + '%'; b.style.background = color; t.append(b);
+  r.append(a, t, el('span', 'val', fmt(v))); return r; };
+const lang = document.getElementById('lang'), pick = document.getElementById('pick');
+function drawKw(){ const L = lang.value; const rows = kws.filter(r => !L || r.language.split('/').includes(L)).sort((a,b) => b.v - a.v);
+  const max = Math.max(...rows.map(r => r.v), 1); document.getElementById('kw').replaceChildren(...rows.map(r => row(r.keyword, r.v, max, C[r.language] || C.EN))); }
+function drawSt(){ const k = pick.value, kr = get(k); const rows = DATA.states.filter(r => r.keyword === k).sort((a,b) => b.interest - a.interest);
+  document.getElementById('st').replaceChildren(...rows.map(r => row(r.state, +r.interest, 100, C[kr?.language] || C.EN))); }
+pick.replaceChildren(...[...kws].sort((a,b) => b.v - a.v).map(r => new Option(r.keyword, r.keyword))); pick.value = 'used car';
+const heads = ['Keyword','Lang','Intent','Interest','30-day change','Top state','Rising searches'];
+document.getElementById('tb').replaceChildren(...[...kws].sort((a,b) => b.v - a.v).map(r => { const tr = el('tr');
+  [r.keyword, r.language, r.intent, fmt(r.v), r.change_30d || '', r.top_state, r.related_searches].forEach((x, i) => { const td = el('td', i === 3 ? 'n' : '', x); td.dataset.l = heads[i];
+    if (i === 4) td.className = x.startsWith('+') ? 'up' : x.startsWith('-') ? 'down' : ''; tr.append(td); }); return tr; }));
+lang.addEventListener('change', drawKw); pick.addEventListener('change', drawSt); drawKw(); drawSt();
+}
+</script></body></html>

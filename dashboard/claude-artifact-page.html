@@ -1,0 +1,166 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.kw{display:grid;gap:var(--cds-gap-lg)}
+.kw h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15;margin:0}
+.kw h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.kw p{margin:0}
+.kw .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kw .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-sm)}
+.kw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-lg)}
+.kw .row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:var(--cds-gap-sm);align-items:center;font-size:var(--cds-font-size-caption);min-height:22px}
+.kw .row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw .track{height:12px;background:var(--cds-chart-grid);border-radius:3px;overflow:hidden}
+.kw .bar{height:100%;border-radius:3px}
+.kw .val{text-align:end;font-variant-numeric:tabular-nums}
+.kw .bars{min-height:300px;display:grid;align-content:start;gap:4px}
+.kw .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption)}
+.kw .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px}
+.kw .ctl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.kw .scroll{overflow-x:auto}
+.kw table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.kw th,.kw td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.kw td.n{text-align:end;font-variant-numeric:tabular-nums}
+.kw ul{margin:0;padding-inline-start:1.2em;display:grid;gap:6px}
+.kw .big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title)}
+@media(max-width:600px){.kw .row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+</style>
+<div class="kw">
+  <header id="top" style="display:grid;gap:var(--cds-gap-sm)">
+    <h1>Malaysians search car names and prices, rarely the word "recond"</h1>
+    <p>On Google Search over the past 12 months, "recond car" drew <b data-source="keywords" data-field="interest_vs_used_car" data-where="keyword=recond car" data-draw="v-recond" class="dash-skeleton">—</b> for every 100 searches of "used car", while "alphard" drew <b data-source="keywords" data-field="interest_vs_used_car" data-where="keyword=alphard" data-draw="v-alphard" class="dash-skeleton">—</b> and "harga kereta" <b data-source="keywords" data-field="interest_vs_used_car" data-where="keyword=harga kereta" data-draw="v-harga" class="dash-skeleton">—</b>. English terms lead in Klang Valley and Penang, Malay terms in Kelantan, Terengganu, Perlis and Kedah, and Chinese terms in Johor, Malacca and Perak.</p>
+    <p class="muted">Google Trends, Malaysia, web search, past 12 months, pulled 15 Dec 2026. "30-day change" compares the last 30 days with the 30 days before. Interest is relative, not a search count: 100 = the volume of "used car".</p>
+  </header>
+
+  <section class="grid">
+    <div class="card" id="kw-volume" data-embeddable>
+      <h2>How often each keyword is searched</h2>
+      <div class="ctl">
+        <label class="muted" for="lang-filter">Language</label>
+        <select class="dash-select" id="lang-filter" aria-label="Language">
+          <option value="">All</option><option value="EN">English</option><option value="BM">Bahasa Melayu</option><option value="中文">中文</option>
+        </select>
+      </div>
+      <div class="legend"><span><i data-c="0"></i>EN</span><span><i data-c="1"></i>BM</span><span><i data-c="2"></i>中文</span><span><i data-c="3"></i>EN/BM</span></div>
+      <div class="bars dash-skeleton" data-draw="kwbars" data-source="keywords"></div>
+    </div>
+
+    <div class="card" id="kw-states" data-embeddable>
+      <h2>Which states search it most</h2>
+      <div class="ctl">
+        <label class="muted" for="kw-pick">Keyword</label>
+        <select class="dash-select" id="kw-pick" aria-label="Keyword" data-draw="kwpick" data-source="keywords"></select>
+      </div>
+      <p class="muted">100 = the state where this keyword is the biggest share of all searches. Small states can top the list on few searches; Selangor and KL still have the most searches in total.</p>
+      <div class="bars dash-skeleton" data-draw="statebars" data-source="states"></div>
+    </div>
+  </section>
+
+  <section class="card" id="kw-table">
+    <h2>Keyword list with related searches</h2>
+    <p class="muted">Related searches are what Google says people also typed with each keyword; "rising" ones are growing fastest.</p>
+    <div class="scroll">
+      <table data-source="keywords" data-row-key="keyword">
+        <thead><tr><th data-field="keyword">Keyword</th><th data-field="language">Lang</th><th data-field="intent">Intent</th><th data-field="interest_vs_used_car">Interest</th><th data-field="change_30d">30-day change</th><th data-field="top_state">Top state</th><th data-field="related_searches">Related searches</th></tr></thead>
+        <tbody data-draw="kwrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="what-to-do">
+      <h2>What this means for kansaigroup.my</h2>
+      <ul>
+        <li>Lead pages with model names and prices ("Toyota Alphard harga", "Vellfire price Malaysia", "Harrier 2021 price"). The make and model pages are where the searches are.</li>
+        <li>Use "recond" as a second word, not the headline. Pair it with "Japan", "used car" and "kereta terpakai" on the same page.</li>
+        <li>For BM pages, write "harga kereta", "kereta murah", "kereta terpakai" and "kereta second hand". These peak on the east coast and in the north.</li>
+        <li>For 中文 pages, write "二手车" and "日本车". Johor, Malacca and Perak search these the most.</li>
+        <li>Auction pages: "car auction" is strongest in Selangor, Johor, KL and Penang; "lelong kereta" is mostly about JPJ and customs (kastam) auctions.</li>
+        <li>"used car near me" is growing fast. That search is answered from Google Maps, so a complete Google Business Profile matters as much as the website.</li>
+      </ul>
+    </div>
+    <div class="card" id="what-google-gives">
+      <h2>What Google can and cannot tell us</h2>
+      <ul>
+        <li><b>Google Trends</b> (used here, free): relative interest by state for any keyword, plus related and rising searches. No raw counts.</li>
+        <li><b>Google Ads Keyword Planner</b>: monthly search counts per keyword, filterable by state or city. Needs a Google Ads account (no ad spend required, but exact numbers show only for accounts running ads).</li>
+        <li><b>Search Console</b>: the real queries that showed and clicked kansaigroup.my, by country and device. Needs the site verified and the sitemap submitted. It does not split by Malaysian state.</li>
+        <li><b>Google Business Profile</b>: the keywords people used on Google Search and Maps to find the Kansai listing, each month. Needs owner access to the profile. Google does not give Maps searches by state.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<script>
+{
+  const langColor = {EN:0, BM:1, '中文':2, 'EN/BM':3};
+  const col = (l) => dash.colors[langColor[l] ?? 0];
+  const fmt = (v) => v < 1 ? '<1' : String(+v.toFixed(1));
+  let lang = '';
+  let pick = 'used car';
+  for (const i of document.querySelectorAll('.kw .legend i')) i.style.background = dash.colors[+i.dataset.c];
+  const one = (name, kw) => dash.draw(name, (el) => {
+    const d = dash.data('keywords');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    const r = d.status === 'ok' ? d.data.find((x) => x.keyword === kw) : null;
+    el.textContent = r ? fmt(+r.interest_vs_used_car) : '—';
+  });
+  one('v-recond', 'recond car'); one('v-alphard', 'alphard'); one('v-harga', 'harga kereta');
+
+  const rowEl = (label, v, max, color, src, field, where) => {
+    const row = document.createElement('div'); row.className = 'row';
+    const a = document.createElement('span'); a.className = 'lab'; a.textContent = label; a.title = label;
+    const t = document.createElement('div'); t.className = 'track';
+    const b = document.createElement('div'); b.className = 'bar'; b.style.width = Math.max(1, v / max * 100) + '%'; b.style.background = color;
+    t.append(b);
+    const n = document.createElement('span'); n.className = 'val'; n.textContent = fmt(v);
+    n.dataset.source = src; n.dataset.field = field; n.dataset.where = where;
+    row.append(a, t, n); return row;
+  };
+  const enc = (s) => encodeURIComponent(s);
+
+  dash.draw('kwbars', (el) => {
+    const d = dash.data('keywords');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Keyword data failed to load.' : '—'; return; }
+    const rows = d.data.filter((r) => !lang || r.language.split('/').includes(lang))
+      .map((r) => ({...r, v: +r.interest_vs_used_car})).sort((a, b) => b.v - a.v);
+    const max = d3.max(rows, (r) => r.v) || 1;
+    el.replaceChildren(...rows.map((r) => rowEl(r.keyword, r.v, max, col(r.language), 'keywords', 'interest_vs_used_car', 'keyword=' + enc(r.keyword))));
+  });
+
+  dash.draw('kwpick', (sel) => {
+    const d = dash.data('keywords');
+    const ks = d.status === 'ok' ? d.data.map((r) => r.keyword) : [];
+    sel.replaceChildren(...ks.map((k) => new Option(k, k)));
+    if (ks.length) sel.value = ks.includes(pick) ? pick : ks[0];
+  });
+
+  dash.draw('statebars', (el) => {
+    const d = dash.data('states'); const k = dash.data('keywords');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'State data failed to load.' : '—'; return; }
+    const kr = k.status === 'ok' ? k.data.find((r) => r.keyword === pick) : null;
+    const rows = d.data.filter((r) => r.keyword === pick).map((r) => ({...r, v: +r.interest})).sort((a, b) => b.v - a.v);
+    el.replaceChildren(...rows.map((r) => rowEl(r.state, r.v, 100, col(kr ? kr.language : 'EN'), 'states', 'interest', 'keyword=' + enc(r.keyword) + '&state=' + enc(r.state))));
+  });
+
+  dash.draw('kwrows', (tb) => {
+    const d = dash.data('keywords');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    const rows = [...d.data].sort((a, b) => b.interest_vs_used_car - a.interest_vs_used_car);
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      for (const f of ['keyword', 'language', 'intent', 'interest_vs_used_car', 'change_30d', 'top_state', 'related_searches']) {
+        const td = document.createElement('td');
+        td.textContent = f === 'interest_vs_used_car' ? fmt(+r[f]) : (r[f] || '');
+        if (f === 'interest_vs_used_car') td.className = 'n';
+        tr.append(td);
+      }
+      return tr;
+    }));
+  });
+
+  for (const s of document.querySelectorAll('#lang-filter')) s.addEventListener('change', () => { lang = s.value; dash.draw('kwbars'); });
+  for (const s of document.querySelectorAll('#kw-pick')) s.addEventListener('change', () => { pick = s.value; dash.draw('statebars'); });
+}
+</script>
