@@ -1,0 +1,30 @@
+keyword,language,intent
+recond car,EN,Recond
+kereta recond,BM,Recond
+kereta second hand,BM,Buy used
+car auction,EN,Auction
+lelong kereta,BM,Auction
+japan used car,EN,Recond
+kereta murah,BM,Price
+mudah kereta,BM,Marketplace
+used car near me,EN,Maps / near me
+car showroom,EN,Maps / near me
+used car dealer,EN,Maps / near me
+recond,EN/BM,Recond
+carlist,EN,Marketplace
+mudah my,EN/BM,Marketplace
+二手车,中文,Buy used
+日本车,中文,Recond
+二手车 马来西亚,中文,Buy used
+harga kereta,BM,Price
+beli kereta,BM,Buy used
+jual kereta,BM,Sell / trade-in
+kereta terpakai,BM,Buy used
+alphard,EN,Model
+vellfire,EN,Model
+harrier,EN,Model
+gr yaris,EN,Model
+civic type r,EN,Model
+prius,EN,Model
+nissan serena,EN,Model
+used car,EN,Buy used (benchmark)
