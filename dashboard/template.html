@@ -55,7 +55,7 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
  <button role="tab" data-t="list">Keyword list</button><button role="tab" data-t="compare">Compare runs</button>
  <button role="tab" data-t="posts">Post keywords</button><button role="tab" data-t="check">Check a keyword</button></div></nav>
 <main>
-<section id="overview">
+<section id="tab-overview">
  <h1 id="headline">Malaysians search car names and prices, rarely the word "recond"</h1>
  <p class="mut" id="src"></p>
  <div class="kpis" id="kpis"></div>
@@ -69,7 +69,7 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
    <p class="mut">Last 30 days against the 30 days before. Small keywords are left out because their daily numbers are mostly zero.</p></div>
  </div>
 </section>
-<section id="states" hidden>
+<section id="tab-states" hidden>
  <div class="grid">
   <div class="card"><h2>Top keywords in a state</h2>
    <div class="ctl"><label class="mut" for="state">State</label><select id="state"></select></div>
@@ -80,18 +80,18 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
    <div id="st" style="display:grid;gap:4px"></div></div>
  </div>
 </section>
-<section id="list" hidden>
+<section id="tab-list" hidden>
  <div class="card"><div class="ctl"><input type="search" id="q" placeholder="Search keywords or related searches" aria-label="Search"><button class="b" id="csv">Copy as CSV</button></div>
   <p class="mut" id="count"></p>
   <div class="scroll"><table class="stack" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div></div>
 </section>
-<section id="compare" hidden>
+<section id="tab-compare" hidden>
  <div class="card"><h2>What changed between two runs</h2>
   <div class="ctl"><label class="mut" for="ra">From</label><select id="ra"></select><label class="mut" for="rb">To</label><select id="rb"></select></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Keyword</th><th>Interest before</th><th>Interest now</th><th>Change</th><th>Top state before</th><th>Top state now</th></tr></thead><tbody id="cmpTb"></tbody></table></div>
   <p class="mut">Over 12 months a few days barely moves the interest. Use "30-day change" in the keyword list for what is moving now.</p></div>
 </section>
-<section id="posts" hidden>
+<section id="tab-posts" hidden>
  <div class="card"><h2>Keywords for a post</h2>
   <div class="ctl"><label class="mut" for="model">Model or topic</label><select id="model"></select></div>
   <p class="mut">Built from the search data: what people type with this keyword, plus the general recond words for each language.</p>
@@ -100,7 +100,7 @@ textarea{width:100%;min-height:120px;font:14px/1.5 inherit;font-family:inherit;p
   <label for="tags"><b style="font-size:14px">Hashtags</b></label><textarea id="tags"></textarea>
   <div class="ctl"><button class="b p" id="copyTags">Copy hashtags</button><span class="mut" id="copied" aria-live="polite"></span></div></div>
 </section>
-<section id="check" hidden>
+<section id="tab-check" hidden>
  <div class="card"><h2>Check any keyword live</h2>
   <form class="ctl" id="chk"><input type="search" id="ck" placeholder="e.g. alphard 40 series" aria-label="Keyword"><button class="b p">Check</button></form>
   <div id="ckOut"></div></div>
@@ -127,7 +127,7 @@ const opt = (sel, vals, keep) => { const cur = sel.value; sel.replaceChildren(..
 const tabs = [...document.querySelectorAll('nav button')];
 function show(t){ if (!tabs.some(b => b.dataset.t === t)) t = 'overview';
   tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== t);
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'tab-' + t);
   if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t); }
 tabs.forEach(b => b.addEventListener('click', () => { show(b.dataset.t); scrollTo(0, 0); }));
 addEventListener('hashchange', () => show(location.hash.slice(1)));
