@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Write dashboard/index.html with a run's data built in, so it opens by double-click (no server).
+"""Write dashboard/index.html with every run in data/ built in, so it opens by double-click (no server).
 
-Usage: python3 scripts/make_dashboard.py data/2026-12-15
+Usage: python3 scripts/make_dashboard.py
 """
-import csv, json, pathlib, sys
-run = pathlib.Path(sys.argv[1])
-rd = lambda n: list(csv.DictReader(open(run / n, encoding='utf-8')))
-data = {'date': run.name, 'keywords': rd('keywords.csv'), 'states': rd('keyword_states.csv')}
+import csv, json, pathlib, re
+runs = []
+for d in sorted(p for p in pathlib.Path('data').iterdir() if p.is_dir() and re.fullmatch(r'\d{4}-\d{2}-\d{2}', p.name)):
+    if not (d / 'keywords.csv').exists():
+        continue
+    rd = lambda n: list(csv.DictReader(open(d / n, encoding='utf-8')))
+    meta = {r['keyword']: r for r in csv.DictReader(open('data/keyword_meta.csv', encoding='utf-8'))}
+    kws = rd('keywords.csv')
+    for r in kws:  # older runs: fill language/intent from meta
+        m = meta.get(r['keyword'], {})
+        r.setdefault('change_30d', ''); r['language'] = r.get('language') or m.get('language', ''); r['intent'] = r.get('intent') or m.get('intent', '')
+    runs.append({'date': d.name, 'keywords': kws, 'states': rd('keyword_states.csv')})
 tpl = open('dashboard/template.html', encoding='utf-8').read()
-js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+js = json.dumps({'runs': runs}, ensure_ascii=False).replace('</', '<\\/')
 open('dashboard/index.html', 'w', encoding='utf-8').write(tpl.replace('/*DATA*/null', js))
-print('dashboard/index.html ←', run)
+print('dashboard/index.html <-', ', '.join(r['date'] for r in runs))
